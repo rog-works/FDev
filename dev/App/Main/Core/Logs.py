@@ -13,13 +13,28 @@ class Logs:
 
 	class Flags(EnumAsInt, Enum):
 		"""ログ出力フラグ Note: XXX 最上位バイトを使うとC++でコンパイルエラーになるため使用禁止"""
+		lifecycle = 0x00000001
 		asset = 0x00000002
+		locator = 0x00000004
+		observer = 0x00000008
+		defer = 0x00000010
+		state = 0x00000020
+		net = 0x00000040
+		vm = 0x00000080
+		framework = 0x00000100
+		ui = 0x00000200
+		frontend = 0x00000400
 		editor = 0x00000800
 		all = 0x0fffffff
 
 	class Destinations(EnumAsInt, Enum):
 		"""ログの入出力先"""
 		defaults = 0x0001
+		anim = 0x0002
+		timer = 0x0004
+		input = 0x0008
+		vwatch = 0x0010
+		vprojection = 0x0020
 		all = 0xffff
 
 	enabled: ClassVar = True
@@ -93,9 +108,69 @@ class Logs:
 
 	@classmethod
 	@Embed.python
+	def lifecycle(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(lifecycle) @python"""
+		cls.__put(cls.lifecycle.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
 	def asset(cls, calls: Callable, text: str = '') -> None:
 		"""ログ出力(asset) @python"""
 		cls.__put(cls.asset.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def locator(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(locator) @python"""
+		cls.__put(cls.locator.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def observer(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(observer) @python"""
+		cls.__put(cls.observer.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def defer(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(defer) @python"""
+		cls.__put(cls.defer.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def state(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(state) @python"""
+		cls.__put(cls.state.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def net(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(net) @python"""
+		cls.__put(cls.net.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def vm(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(vm) @python"""
+		cls.__put(cls.vm.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def framework(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(framework) @python"""
+		cls.__put(cls.framework.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def ui(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(ui) @python"""
+		cls.__put(cls.ui.__name__, calls, text)
+
+	@classmethod
+	@Embed.python
+	def frontend(cls, calls: Callable, text: str = '') -> None:
+		"""ログ出力(frontend) @python"""
+		cls.__put(cls.frontend.__name__, calls, text)
 
 	@classmethod
 	@Embed.python

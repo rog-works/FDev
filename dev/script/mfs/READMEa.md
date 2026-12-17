@@ -31,7 +31,7 @@ Python -> YAML -> JSON -> uasset
 
 ## 2. マテリアル関数生成
 
-* `UnrealEditor-Cmd.exe LimitedWorld.uproject -run=FDevAssetMakerCommandlet -Maker="mfs"`
+* `UnrealEditor-Cmd.exe MyProject.uproject -run=FDevAssetMakerCommandlet -Maker="mfs"`
 
 # 特記事項
 

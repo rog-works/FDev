@@ -31,8 +31,8 @@ class BlueprintPure(UEAnnoFunction): """副作用のない関数。ノードが�
 
 class BlueprintAuthorityOnly(UEAnnoFunction): """BPで使用した場合、サーバー側でのみ実行。C++から呼び出された場合は保証しない"""
 class Client(UEAnnoFunction): """クライアント側で実行する関数。Serverと排他関係"""
-class Server(UEAnnoFunction): """サーバー側で実行する関数。Clientと排他関係"""
 class Reliable(UEAnnoFunction): """サーバー実行保証。順序保証。Unreliableに比べ遅い。正確性重視。ステート変更などのトランザクション処理、順序が重要な用途。Unreliableと排他関係"""
+class Server(UEAnnoFunction): """サーバー側で実行する関数。Clientと排他関係"""
 class Unreliable(UEAnnoFunction): """サーバー実行保証なし。順序保証なし。Reliableに比べ早い。高速性重視。衝突判定などの物理演算系、最悪順序を無視しても良い用途。Reliableと排他関係"""
 class WithValidation(UEAnnoFunction): """サーバーで実行される前にバリデーションを実施。バリデーション用の関数を別途実装する必要あり"""
 
@@ -41,10 +41,11 @@ class WithValidation(UEAnnoFunction): """サーバーで実行される前にバ
 
 class BlueprintReadOnly(UEAnnoProperty): """BPで参照のみ許可"""
 class BlueprintReadWrite(UEAnnoProperty): """BPで参照/変更を許可"""
-class Replicated(UEAnnoProperty): """レプリケーション対象"""
-class SaveGame(UEAnnoProperty): """SaveGameへの保存対象"""
 class EditAnywhere(UEAnnoProperty): """プロパティー詳細で編集を許可"""
+class Replicated(UEAnnoProperty): """レプリケーション対象"""
 class VisibleAnywhere(UEAnnoProperty): """プロパティー詳細に情報を開示"""
+# class SaveGame(UEAnnoProperty): """SaveGameへの保存対象 Note: @deprecated スキーマレス開発と相性が悪いため廃止"""
+# class SkipSerialization(UEAnnoProperty): """シリアライズから除外。SaveGameと排他関係 Note: @deprecated SaveGameの廃止と共に利用シーンが消失"""
 
 # endregion
 # region アノテーション/プロパティー/デリゲート

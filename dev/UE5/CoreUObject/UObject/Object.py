@@ -22,7 +22,7 @@ T_Obj = TypeVar('T_Obj', bound='UObject')
 
 
 @Embed.python
-class _EnumLikeFlags:
+class EnumLikeFlags:
 	"""Enum風のビットフィールド
 
 	Note:
@@ -61,7 +61,7 @@ class _EnumLikeFlags:
 
 
 @Embed.alias('E', prefix=True)
-class ObjectFlags(_EnumLikeFlags):
+class ObjectFlags(EnumLikeFlags):
 	"""オブジェクトフラグ Note: 定義位置が不自然なため移設 @see ObjectMacros.h"""
 	...
 
@@ -83,7 +83,7 @@ class ObjectFlags_:
 
 
 @Embed.alias('E', prefix=True)
-class ClassFlags(_EnumLikeFlags):
+class ClassFlags(EnumLikeFlags):
 	"""クラスフラグ Note: 定義位置が不自然なため移設 @see ObjectMacros.h"""
 	...
 
@@ -100,7 +100,7 @@ class ClassFlags_:
 
 
 @Embed.alias('E', prefix=True)
-class PropertyFlags(_EnumLikeFlags):
+class PropertyFlags(EnumLikeFlags):
 	"""オブジェクトフラグ Note: 定義位置が不自然なため移設 @see ObjectMacros.h"""
 	...
 
@@ -116,7 +116,8 @@ class PropertyFlags_:
 		CPF_Parm: 引数
 		CPF_OutParm: 引数
 		CPF_ReturnParm: 戻り値(C++の関数のみ)
-		CPF_SaveGame: セーブデータの保存対象
+		CPF_SaveGame: セーブデータの保存対象 @deprecated @see ObjectMacros.SaveGame
+		CPF_SkipSerialization: シリアライズから除外(CPF_SaveGameと排他関係) @deprecated @see ObjectMacros.SkipSerialization
 		```
 	"""
 
@@ -126,7 +127,8 @@ class PropertyFlags_:
 	CPF_Parm: ClassVar = PropertyFlags(0x0080)
 	CPF_OutParm: ClassVar = PropertyFlags(0x0100)
 	CPF_ReturnParm: ClassVar = PropertyFlags(0x0400)
-	CPF_SaveGame: ClassVar = PropertyFlags(0x1000000)
+	# CPF_SaveGame: ClassVar = PropertyFlags(0x1000000)
+	# CPF_SkipSerialization: ClassVar = PropertyFlags(0x0080000000000000)
 
 
 @Embed.alias('E', prefix=True)
@@ -152,7 +154,7 @@ class ClassCastFlags:
 	CASTCLASS_FEnumProperty: ClassVar = uint64(0x0001000000000000)
 
 
-class FunctionFlags(_EnumLikeFlags):
+class FunctionFlags(EnumLikeFlags):
 	"""関数フラグ @see Script.h"""
 	...
 
@@ -532,6 +534,7 @@ class UStruct(UObject):
 		"""Args: プロパティーリスト"""
 		self.props = props
 
+
 @Embed.python
 class GenStruct:
 	"""構造体用の基底クラス @python
@@ -652,15 +655,15 @@ class UClass(UStruct):
 		if not issubclass(self.origin, UObject):
 			raise Errors.InvalidArguments(origin)
 
-	def IsChildOf(self, super_uclass: 'CP[UClass]') -> bool:
-		"""自身が引数のクラスの派生クラスか検証
+	def IsChildOf(self, base_uclass: 'CP[UClass]') -> bool:
+		"""同じか派生クラスか検証
 
 		Args:
-			super_uclass: 期待する基底クラスの型情報
+			base_uclass: 期待する基底クラスの型情報
 		Returns:
 			True = 同じか派生クラス
 		"""
-		return issubclass(self.origin, super_uclass.on.origin)
+		return issubclass(self.origin, base_uclass.on.origin)
 
 	def GetSuperClass(self) -> 'CP[UClass] | None':
 		"""Returns: 親クラス | None Note: 単一継承である前提。UObjectではNoneを返却"""

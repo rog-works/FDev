@@ -1,8 +1,10 @@
 # @see Engine/Source/Runtime/Core/Public/Math/MathFwd.h
 
+from math import floor
 from typing import Annotated, ClassVar, Self
 
 from numpy import atan2 as np_atan2
+from numpy import dot as np_dot
 from numpy import linalg as np_linalg
 from numpy import pi as np_pi
 from numpy import power as np_pow
@@ -12,14 +14,121 @@ from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import GenStruct
 from UE5.CoreUObject.UObject.ObjectMacros import UPROPERTY, USTRUCT, BlueprintType
 
+from compatible.error import Errors
+
 PI = np_pi
+
+
+class _Vector:
+	"""ベクトル(基底)"""
+
+	_elems: list[float]
+
+	def __init__(self, *elems: float) -> None:
+		"""インスタンスを生成
+
+		Args:
+			*elems: 要素リスト
+		"""
+		self._elems = list(elems)
+
+	def _length(self) -> float:
+		"""Returns: ベクトルの長さ """
+		return float(np_sqrt(sum([elem * elem for elem in self._elems])))
+
+	def _normalize(self: Self) -> Self:
+		"""Returns: 単位ベクトル"""
+		return self / float(np_linalg.norm(self._elems))
+
+	def _dot(self: Self, other: Self) -> float:
+		"""Args: other: ベクトル Returns: 内積"""
+		return float(np_dot(self._elems, other._elems))
+
+	def __repr__(self) -> str:
+		"""Returns: シリアライズ表現"""
+		return f'<{self.__class__.__name__}: {str(self)}>'
+
+	def __str__(self) -> str:
+		"""Returns: 文字列表現"""
+		return f'({", ".join(map(str, self._elems))})'
+	
+	def __hash__(self) -> int:
+		"""Returns: ハッシュ値"""
+		return hash(self._elems)
+	
+	def __eq__(self: Self, other: Self | float | int) -> bool:
+		"""比較(一致) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return len([True for elem in self._elems if elem == other]) == len(self._elems)
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return len([True for index in range(len(self._elems)) if self._elems[index] == other._elems[index]]) == len(self._elems)
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __ne__(self: Self, other: Self | float | int) -> bool:
+		"""比較(不一致) Args: other: 値 Returns: 結果"""
+		return not self.__eq__(other)
+
+	def __add__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(加算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[elem + other for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] + other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __sub__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(減算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[elem - other for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] - other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __mul__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(乗算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[elem * other for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] * other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __truediv__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(除算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[elem / other for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] / other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __rtruediv__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(除算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[other / elem for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] / other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
+
+	def __mod__(self: Self, other: Self | float | int) -> Self:
+		"""算術演算(余算) Args: other: 値 Returns: 結果"""
+		if isinstance(other, (int, float)):
+			return self.__class__(*[elem % other for elem in self._elems])
+		elif isinstance(other, _Vector) and type(self) == type(other):
+			return self.__class__(*[self._elems[index] % other._elems[index] for index in range(len(self._elems))])
+		else:
+			raise Errors.NotAllowed(self, other)
 
 
 @Embed.struct
 @Embed.alias('F', prefix=True)
 @Embed.ignore(GenStruct)
 @USTRUCT(BlueprintType)
-class Vector(GenStruct):
+class Vector(_Vector, GenStruct):
 	"""ベクトル(3D/double)"""
 
 	X: Annotated[double, UPROPERTY()]
@@ -34,68 +143,21 @@ class Vector(GenStruct):
 			y: Y座標 (default = 0.0)
 			z: Z座標 (default = 0.0)
 		"""
+		super().__init__(x, y, z)
 		self.X = double(x)
 		self.Y = double(y)
 		self.Z = double(z)
 
-	def __repr__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return f'<{self.__class__.__name__}: {self.ToString()}>'
-
-	def __str__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return self.ToString()
-
-	def __hash__(self) -> int:
-		"""Returns: ハッシュ値"""
-		return hash((self.X, self.Y, self.Z))
-
-	def __eq__(self, other: 'Vector | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector):
-			return self.X == other.X and self.Y == other.Y and self.Z == other.Z
-		else:
-			return self.X == other and self.Y == other and self.Z == other
-
-	def __ne__(self, other: 'Vector | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		return not self.__eq__(other)
-
-	def __add__(self, other: 'Vector | float | double | int') -> 'Vector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector):
-			return Vector(self.X + other.X, self.Y + other.Y, self.Z + other.Z)
-		else:
-			return Vector(self.X + other, self.Y + other, self.Z + other)
-
-	def __sub__(self, other: 'Vector | float | double | int') -> 'Vector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector):
-			return Vector(self.X - other.X, self.Y - other.Y, self.Z - other.Z)
-		else:
-			return Vector(self.X - other, self.Y - other, self.Z - other)
-
-	def __mul__(self, other: 'Vector | float | double | int') -> 'Vector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector):
-			return Vector(self.X * other.X, self.Y * other.Y, self.Z * other.Z)
-		else:
-			return Vector(self.X * other, self.Y * other, self.Z * other)
-
-	def __truediv__(self, other: 'Vector | float | double | int') -> 'Vector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector):
-			return Vector(self.X / other.X, self.Y / other.Y, self.Z / other.Z)
-		else:
-			return Vector(self.X / other, self.Y / other, self.Z / other)
-
 	def Length(self) -> double:
-		"""Returns: Sqrt"""
-		return double(np_sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z))
+		"""Returns: ベクトルの長さ"""
+		return double(self._length())
 
 	def Normalize(self) -> None:
 		"""単位ベクトル化"""
-		normalized = self / float(np_linalg.norm(self.X, self.Y))
+		normalized = self._normalize()
+		self._elems[0] = normalized.X
+		self._elems[1] = normalized.Y
+		self._elems[2] = normalized.Z
 		self.X = normalized.X
 		self.Y = normalized.Y
 		self.Z = normalized.Z
@@ -116,7 +178,7 @@ class Vector_:
 @Embed.alias('FVector2f')
 @Embed.ignore(GenStruct)
 @USTRUCT()
-class Vector2(GenStruct):
+class Vector2(_Vector, GenStruct):
 	"""ベクトル(2D/float)"""
 
 	X: Annotated[float, UPROPERTY()]
@@ -129,67 +191,19 @@ class Vector2(GenStruct):
 			x: X座標 (default = 0.0)
 			y: Y座標 (default = 0.0)
 		"""
+		super().__init__(x, y)
 		self.X = float(x)
 		self.Y = float(y)
 
-	def __repr__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return f'<{self.__class__.__name__}: {self.ToString()}>'
-
-	def __str__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return self.ToString()
-
-	def __hash__(self) -> int:
-		"""Returns: ハッシュ値"""
-		return hash((self.X, self.Y))
-
-	def __eq__(self, other: 'Vector2 | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2):
-			return self.X == other.X and self.Y == other.Y
-		else:
-			return self.X == other and self.Y == other
-
-	def __ne__(self, other: 'Vector2 | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		return not self.__eq__(other)
-
-	def __add__(self: Self, other: 'Vector2 | float | double | int') -> 'Self':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2):
-			return self.__class__(self.X + other.X, self.Y + other.Y)
-		else:
-			return self.__class__(self.X + other, self.Y + other)
-
-	def __sub__(self: Self, other: 'Vector2 | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2):
-			return self.__class__(self.X - other.X, self.Y - other.Y)
-		else:
-			return self.__class__(self.X - other, self.Y - other)
-
-	def __mul__(self: Self, other: 'Vector2 | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2):
-			return self.__class__(self.X * other.X, self.Y * other.Y)
-		else:
-			return self.__class__(self.X * other, self.Y * other)
-
-	def __truediv__(self: Self, other: 'Vector2 | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2):
-			return self.__class__(self.X / other.X, self.Y / other.Y)
-		else:
-			return self.__class__(self.X / other, self.Y / other)
-
 	def Length(self) -> float:
-		"""Returns: Sqrt"""
-		return float(np_sqrt(self.X * self.X + self.Y * self.Y))
+		"""Returns: ベクトルの長さ"""
+		return float(self._length())
 
 	def Normalize(self) -> None:
 		"""単位ベクトル化"""
-		normalized = self / float(np_linalg.norm(self.X, self.Y))
+		normalized = self._normalize()
+		self._elems[0] = normalized.X
+		self._elems[1] = normalized.Y
 		self.X = normalized.X
 		self.Y = normalized.Y
 
@@ -214,67 +228,19 @@ class Vector2D(Vector2):
 			x: X座標 (default = 0.0)
 			y: Y座標 (default = 0.0)
 		"""
+		super().__init__(x, y)
 		self.X = double(x)
 		self.Y = double(y)
 
-	def __repr__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return f'<{self.__class__.__name__}: {self.ToString()}>'
-
-	def __str__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return self.ToString()
-
-	def __hash__(self) -> int:
-		"""Returns: ハッシュ値"""
-		return hash((self.X, self.Y))
-
-	def __eq__(self, other: 'Vector2D | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2D):
-			return self.X == other.X and self.Y == other.Y
-		else:
-			return self.X == other and self.Y == other
-
-	def __ne__(self, other: 'Vector2D | float | double') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		return not self.__eq__(other)
-
-	def __add__(self: Self, other: 'Vector2D | float | double | int') -> 'Self':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2D):
-			return self.__class__(self.X + other.X, self.Y + other.Y)
-		else:
-			return self.__class__(self.X + other, self.Y + other)
-
-	def __sub__(self: Self, other: 'Vector2D | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2D):
-			return self.__class__(self.X - other.X, self.Y - other.Y)
-		else:
-			return self.__class__(self.X - other, self.Y - other)
-
-	def __mul__(self: Self, other: 'Vector2D | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2D):
-			return self.__class__(self.X * other.X, self.Y * other.Y)
-		else:
-			return self.__class__(self.X * other, self.Y * other)
-
-	def __truediv__(self: Self, other: 'Vector2D | float | double | int') -> Self:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, Vector2D):
-			return self.__class__(self.X / other.X, self.Y / other.Y)
-		else:
-			return self.__class__(self.X / other, self.Y / other)
-
 	def Length(self) -> double:
-		"""Returns: Sqrt"""
-		return double(np_sqrt(self.X * self.X + self.Y * self.Y))
+		"""Returns: ベクトルの長さ"""
+		return double(self._length())
 
 	def Normalize(self) -> None:
 		"""単位ベクトル化"""
-		normalized = self / double(np_linalg.norm(self.X, self.Y))
+		normalized = self._normalize()
+		self._elems[0] = normalized.X
+		self._elems[1] = normalized.Y
 		self.X = normalized.X
 		self.Y = normalized.Y
 
@@ -287,7 +253,7 @@ class Vector2D(Vector2):
 @Embed.alias('F', prefix=True)
 @Embed.ignore(GenStruct)
 @USTRUCT()
-class IntVector(GenStruct):
+class IntVector(_Vector, GenStruct):
 	"""ベクトル(3D/int)"""
 
 	X: Annotated[int, UPROPERTY()]
@@ -302,50 +268,14 @@ class IntVector(GenStruct):
 			y: Y座標 (default = 0)
 			z: Z座標 (default = 0)
 		"""
+		super().__init__(x, y, z)
 		self.X = int(x)
 		self.Y = int(y)
 		self.Z = int(z)
 
-	def __repr__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return f'<{self.__class__.__name__}: {self.ToString()}>'
-
-	def __str__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return self.ToString()
-
-	def __hash__(self) -> int:
-		"""Returns: ハッシュ値"""
-		return hash((self.X, self.Y, self.Z))
-
-	def __eq__(self, other: 'IntVector | int') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector):
-			return self.X == other.X and self.Y == other.Y and self.Z == other.Z
-		else:
-			return self.X == other and self.Y == other and self.Z == other
-
-	def __ne__(self, other: 'IntVector | int') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		return not self.__eq__(other)
-
-	def __add__(self, other: 'IntVector | double | int') -> 'IntVector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector):
-			return IntVector(self.X + other.X, self.Y + other.Y, self.Z + other.Z)
-		else:
-			return IntVector(self.X + int(other), self.Y + int(other), self.Z + int(other))
-
-	def __sub__(self, other: 'IntVector | double | int') -> 'IntVector':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector):
-			return IntVector(self.X - other.X, self.Y - other.Y, self.Z - other.Z)
-		else:
-			return IntVector(self.X - int(other), self.Y - int(other), self.Z - int(other))
-
 	def Length(self) -> int:
-		"""Returns: Sqrt"""
-		return int(np_sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z))
+		"""Returns: ベクトルの長さ"""
+		return int(self._length())
 
 	def ToString(self) -> str:
 		"""str: 文字列表現"""
@@ -356,7 +286,7 @@ class IntVector(GenStruct):
 @Embed.alias('F', prefix=True)
 @Embed.ignore(GenStruct)
 @USTRUCT()
-class IntVector2(GenStruct):
+class IntVector2(_Vector, GenStruct):
 	"""ベクトル(2D/int)"""
 
 	X: Annotated[int, UPROPERTY()]
@@ -369,49 +299,13 @@ class IntVector2(GenStruct):
 			x: X座標 (default = 0)
 			y: Y座標 (default = 0)
 		"""
+		super().__init__(x, y)
 		self.X = int(x)
 		self.Y = int(y)
 
-	def __repr__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return f'<{self.__class__.__name__}: {self.ToString()}>'
-
-	def __str__(self) -> str:
-		"""Returns: シリアライズ表現"""
-		return self.ToString()
-
-	def __hash__(self) -> int:
-		"""Returns: ハッシュ値"""
-		return hash((self.X, self.Y))
-
-	def __eq__(self, other: 'IntVector2 | int') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector2):
-			return self.X == other.X and self.Y == other.Y
-		else:
-			return self.X == other and self.Y == other
-
-	def __ne__(self, other: 'IntVector2 | int') -> bool:
-		"""Args: other: 対象 Returns: 結果"""
-		return not self.__eq__(other)
-
-	def __add__(self, other: 'IntVector2 | float | double | int') -> 'IntVector2':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector2):
-			return IntVector2(self.X + other.X, self.Y + other.Y)
-		else:
-			return IntVector2(self.X + int(other), self.Y + int(other))
-
-	def __sub__(self, other: 'IntVector2 | float | double | int') -> 'IntVector2':
-		"""Args: other: 対象 Returns: 結果"""
-		if isinstance(other, IntVector2):
-			return IntVector2(self.X - other.X, self.Y - other.Y)
-		else:
-			return IntVector2(self.X - int(other), self.Y - int(other))
-
 	def Length(self) -> int:
-		"""Returns: Sqrt"""
-		return int(np_sqrt(self.X * self.X + self.Y * self.Y))
+		"""Returns: ベクトルの長さ"""
+		return int(self._length())
 
 	def ToString(self) -> str:
 		"""str: 文字列表現"""
@@ -542,6 +436,17 @@ class Math:
 		return min(v_max, max(v_min, value))
 
 	@classmethod
+	def Floor(cls, value: float | double) -> float:
+		"""値を小さい方に丸め込み
+
+		Args:
+			value: 値
+		Returns:
+			演算結果
+		"""
+		return floor(value)
+
+	@classmethod
 	def Pow(cls, a: float | double, b: float | double) -> float:
 		"""Power
 
@@ -553,7 +458,18 @@ class Math:
 		"""
 		return float(np_pow(a, b))
 
-	# region 角度
+	# region 3角関数
+
+	@classmethod
+	def Sqrt(cls, value: float | double) -> float:
+		"""平方根
+
+		Args:
+			value: 値
+		Returns:
+			演算結果
+		"""
+		return float(np_sqrt(value))
 
 	@classmethod
 	def Atan2(cls, y: float | double, x: float | double) -> float:
