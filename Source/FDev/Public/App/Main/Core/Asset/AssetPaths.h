@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"1f6cd9b83f2a2569c97cfe1c1f2ce2b0","path":"App.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"3d9306a92822bba0f436c7a48359a904","path":"App.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Paths.h"
 #include "App/Main/Const/ProjectConst.h"
@@ -119,6 +119,15 @@ class FDevAssetPaths {
 	 */
 	static FString to_master_internal(const FString& domain, const FString& src) {
 		return FString::Printf(TEXT("%s#%s"), *domain, *src);
+	}
+	public:
+	/**
+	 * アセットパスからディレクトリーパスに変換(マスター)
+	 * @param domain アセットドメイン
+	 * @return ディレクトリーパス(マスター)
+	 */
+	static FString to_master_dir(const FString& domain) {
+		return FString::Printf(TEXT("Content/%s"), *domain);
 	}
 	public:
 	/**
