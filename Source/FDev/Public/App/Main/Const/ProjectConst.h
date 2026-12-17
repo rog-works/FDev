@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"d38af3366528dd3ef0121820095a0c42","path":"App.Main.Const.ProjectConst"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"a35f8c4c9374c2bce24611b628aa2fec","path":"App.Main.Const.ProjectConst"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 // #include "typing.h"
 /**
@@ -6,6 +6,7 @@
  */
 class FDevProjectConst {
 	public: inline static FString Name = "FDev";
+	public: inline static TArray<FString> BoundaryPackages = {"/Script/FDev"};
 };
 /**
  * パッケージ定数

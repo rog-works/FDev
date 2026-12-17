@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"5871ef28617cd4d63ec5ed5296c4e49e","path":"App.Main.Core.Logs"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"fceb0a88671fcb28dbc40b91fcdb4c0a","path":"App.Main.Core.Logs"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include <functional>
 // #include "enum.h"
@@ -15,7 +15,17 @@ class Logs {
 	 * @note XXX 最上位バイトを使うとC++でコンパイルエラーになるため使用禁止
 	 */
 	public: enum class Flags {
+		lifecycle = 0x00000001,
 		asset = 0x00000002,
+		locator = 0x00000004,
+		observer = 0x00000008,
+		defer = 0x00000010,
+		state = 0x00000020,
+		net = 0x00000040,
+		vm = 0x00000080,
+		framework = 0x00000100,
+		ui = 0x00000200,
+		frontend = 0x00000400,
 		editor = 0x00000800,
 		all = 0x0fffffff,
 	};
@@ -24,6 +34,11 @@ class Logs {
 	 */
 	public: enum class Destinations {
 		defaults = 0x0001,
+		anim = 0x0002,
+		timer = 0x0004,
+		input = 0x0008,
+		vwatch = 0x0010,
+		vprojection = 0x0020,
 		all = 0xffff,
 	};
 	public: inline static bool enabled = true;
@@ -104,7 +119,17 @@ class Logs {
 	// region ログ出力
 	// class_method warning
 	// class_method error
+	// class_method lifecycle
 	// class_method asset
+	// class_method locator
+	// class_method observer
+	// class_method defer
+	// class_method state
+	// class_method net
+	// class_method vm
+	// class_method framework
+	// class_method ui
+	// class_method frontend
 	// class_method editor
 	// class_method p__put
 	// endregion
