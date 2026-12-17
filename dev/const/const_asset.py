@@ -36,7 +36,9 @@ class AssetSrcs(Enum):
 
 class AssetFormats(Enum):
 	"""アセットの書式関連"""
-	MasterFilepath = 'Content/{path}.json.data'
+	MasterExt = '.json.data'
+	MasterDir = 'Content/{domain}'
+	MasterFilepath = 'Content/{path}' + MasterExt
 	AssetPath = '{domain}/{src}'
 	InternalPath = '{domain}#{src}'
 	InternalDelimiter = '#'

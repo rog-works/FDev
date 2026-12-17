@@ -18,8 +18,8 @@ class PackageConst:
 	"""パッケージ定数
 
 	Attributes:
-		Script: C++パッケージの先頭パス
-		Game: アセットパッケージの先頭パス
+		Script: C++パッケージの接頭辞
+		Game: アセットパッケージの接頭辞
 		App: アプリケーションのルートモジュールパス
 		AppMain: アプリケーションのGameモジュールパス
 	"""

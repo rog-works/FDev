@@ -144,6 +144,17 @@ class AssetPaths:
 		return AssetFormats.InternalPath.value.format(domain=domain, src=src)
 
 	@classmethod
+	def to_master_dir(cls, domain: str) -> str:
+		"""アセットパスからディレクトリーパスに変換(マスター)
+
+		Args:
+			domain: アセットドメイン
+		Returns:
+			ディレクトリーパス(マスター)
+		"""
+		return AssetFormats.MasterDir.value.format(domain=domain)
+
+	@classmethod
 	def to_master_filepath(cls, path: str) -> str:
 		"""アセットパスからファイルパスに変換(マスター)
 
