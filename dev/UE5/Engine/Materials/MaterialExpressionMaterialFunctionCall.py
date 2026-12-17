@@ -2,13 +2,12 @@
 
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
+from tranp.app.lang.convertion import safe_cast
 from UE5.Core.Templates.SharedPointer import ObjectPtr
 from UE5.CoreUObject.UObject.Object import GenStruct
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, UFUNCTION, USTRUCT
 from UE5.Engine.Materials.MaterialExpression import ExpressionInput, MaterialExpression
 from UE5.Engine.Materials.MaterialFunctionInterface import MaterialFunctionInterface
-
-from App.Main.Core.Lang.Convertion import safe_addr
 
 
 @Embed.struct
@@ -71,4 +70,4 @@ class MaterialExpressionMaterialFunctionCall(MaterialExpression):
 	def __str__(self) -> str:
 		"""文字列表現"""
 		join_args = ', '.join([str(arg.Input) for arg in self.FunctionInputs])
-		return f'<call: name: {safe_addr(self.MaterialFunction.Get).on.GetFName()}, args: [{join_args}]>'
+		return f'<call: name: {safe_cast(self.MaterialFunction.Get).on.GetFName()}, args: [{join_args}]>'

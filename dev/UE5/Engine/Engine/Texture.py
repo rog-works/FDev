@@ -137,3 +137,4 @@ class Texture2D(Texture):
 
 	def UpdateResource(self) -> None:
 		"""リソースを更新 Note: ピクセルバッファ等の更新を適用"""
+		...

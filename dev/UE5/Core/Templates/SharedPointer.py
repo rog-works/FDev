@@ -7,7 +7,6 @@ from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import deprecated
 from UE5.CoreUObject.UObject.Object import UObject
 
-from App.Main.Core.Lang.Convertion import safe_weak
 from compatible.cvar import AtomicCSP
 from compatible.error import Errors
 
@@ -112,7 +111,8 @@ class WeakObjectPtr(Generic[T_Obj_co]):
 			* C++では無効時にNoneになるが、Pythonではエラーを出力
 			```
 		"""
-		return safe_weak(self.__obj)
+		assert self.__obj and self.__obj.addr
+		return self.__obj.addr
 
 	def Reset(self) -> None:
 		"""保持している参照を解除"""

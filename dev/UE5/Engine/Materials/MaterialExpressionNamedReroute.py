@@ -1,13 +1,12 @@
 # @see Engine/Source/Runtime/Engine/Public/Materials/MaterialExpressionNamedReroute.h
 
 from tranp.app.compatible.python.embed import Embed
+from tranp.app.lang.convertion import safe_cast
 from UE5.Core.Misc.Guid import Guid
 from UE5.Core.Templates.SharedPointer import ObjectPtr
 from UE5.Core.UObject.NameTypes import Name as FName
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS
 from UE5.Engine.Materials.MaterialExpression import ExpressionInput, MaterialExpression
-
-from App.Main.Core.Lang.Convertion import safe_addr
 
 
 @Embed.alias('U', prefix=True)
@@ -49,4 +48,4 @@ class MaterialExpressionNamedRerouteUsage(MaterialExpression):
 	@Embed.python
 	def __str__(self) -> str:
 		"""文字列表現"""
-		return f'<var_ref: name: "{safe_addr(self.Declaration.Get).on.Name.ToString()}">'
+		return f'<var_ref: name: "{safe_cast(self.Declaration.Get).on.Name.ToString()}">'
