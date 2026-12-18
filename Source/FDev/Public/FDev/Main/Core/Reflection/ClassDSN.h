@@ -1,8 +1,9 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"54d0c918b03bcedee05d986201f11012","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"3abb7a7c78e3818569b1941f7c4c498a","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "Templates/Casts.h"
 #include "UObject/Object.h"
+#include "FDev/Main/Const/PackageConst.h"
 #include "FDev/Main/Const/ProjectConst.h"
 #include "FDev/Main/Core/Lang/Convertion.h"
 #include "FDev/Main/Core/Lang/DSN/DSN.h"
@@ -143,9 +144,9 @@ class FDevClassDSN {
 		FString method_name = begin_method > 0 ? dsn.Mid(begin_method + 1, dsn.Len() - (begin_method + 1)) : "";
 		if (asset_path.StartsWith("/")) {
 			return {asset_path, type_name, method_name};
-		} else if (asset_path.StartsWith(FDevPackageConst::AppMain)) {
+		} else if (asset_path.StartsWith(FDevProjectConst::AppMain)) {
 			return {FDevDSN::joined(FDevPackageConst::Script, FApp::GetProjectName(), "/"), type_name, method_name};
-		} else if (asset_path.StartsWith(FDevPackageConst::App)) {
+		} else if (asset_path.StartsWith(FDevProjectConst::AppRoot)) {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::joined(FApp::GetProjectName(), FDevDSN::pick(asset_path, 1), ""), "/"), type_name, method_name};
 		} else {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::pick(asset_path, 1), "/"), type_name, method_name};

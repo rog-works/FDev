@@ -9,7 +9,8 @@ from UE5.CoreUObject.UObject.Object import SoftObjectPath, SoftObjectPtr, UClass
 
 from compatible.lang.error import Errors
 from compatible.lang.ood import OOD
-from FDev.Main.Const.ProjectConst import PackageConst
+from FDev.Main.Const.PackageConst import PackageConst
+from FDev.Main.Const.ProjectConst import ProjectConst
 from FDev.Main.Core.Lang.Convertion import safe_addr
 from FDev.Main.Core.Lang.DSN.DSN import DSN
 
@@ -182,9 +183,9 @@ class ClassDSN:
 		method_name = dsn[begin_method + 1:] if begin_method > 0 else ''
 		if asset_path.startswith('/'):
 			return asset_path, type_name, method_name
-		elif asset_path.startswith(PackageConst.AppMain):
+		elif asset_path.startswith(ProjectConst.AppMain):
 			return DSN.joined(PackageConst.Script, App.GetProjectName(), '/'), type_name, method_name
-		elif asset_path.startswith(PackageConst.App):
+		elif asset_path.startswith(ProjectConst.AppRoot):
 			return DSN.joined(PackageConst.Script, DSN.joined(App.GetProjectName(), DSN.pick(asset_path, 1), ''), '/'), type_name, method_name
 		else:
 			return DSN.joined(PackageConst.Script, DSN.pick(asset_path, 1), '/'), type_name, method_name

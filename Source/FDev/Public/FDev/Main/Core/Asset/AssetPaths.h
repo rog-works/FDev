@@ -1,7 +1,7 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"d4e52616ef70148161b44fb2d977ce1b","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"21904ce08aadffeb8a9b5affdb85e17d","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Paths.h"
-#include "FDev/Main/Const/ProjectConst.h"
+#include "FDev/Main/Const/PackageConst.h"
 #include "FDev/Main/Core/Lang/DSN/DSN.h"
 #include "FDev/Main/Core/Core.h"
 // #include "compatible/const/const_asset.h"

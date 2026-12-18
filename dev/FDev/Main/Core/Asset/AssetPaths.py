@@ -2,7 +2,7 @@ from UE5.Core.Misc.Paths import PackageName
 
 from compatible.const.const_asset import AssetFormats
 from compatible.lang.error import Errors
-from FDev.Main.Const.ProjectConst import PackageConst
+from FDev.Main.Const.PackageConst import PackageConst
 from FDev.Main.Core.Lang.DSN.DSN import DSN
 
 

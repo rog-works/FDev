@@ -2,8 +2,9 @@
 
 from os import path as os_path
 
-from FDev.Main.Const.ProjectConst import PackageConst
 from tranp.app.compatible.python.embed import Embed
+
+from FDev.Main.Const.PackageConst import PackageConst
 
 
 @Embed.alias('F', prefix=True)

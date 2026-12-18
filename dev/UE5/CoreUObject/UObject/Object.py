@@ -16,7 +16,8 @@ from UE5.Core.UObject.NameTypes import Name
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, Abstract, EmbedKeys
 
 from compatible.lang.error import Errors
-from FDev.Main.Const.ProjectConst import PackageConst, ProjectConst
+from FDev.Main.Const.PackageConst import PackageConst
+from FDev.Main.Const.ProjectConst import ProjectConst
 
 T_Obj = TypeVar('T_Obj', bound='UObject')
 
@@ -985,9 +986,9 @@ class Objects:
 	def package_by_utype(cls, utype: CP[UStruct]) -> CP[Package]:
 		"""Args: utype: 型情報 Returns: パッケージ"""
 		elems = utype.on.origin.__module__.split('.')
-		if elems[0] == PackageConst.App and elems[1] == 'Main':
+		if elems[0] == ProjectConst.AppRoot and elems[1] == 'Main':
 			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}')
-		elif elems[0] == PackageConst.App and elems[1] != 'Main':
+		elif elems[0] == ProjectConst.AppRoot and elems[1] != 'Main':
 			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}{elems[1]}')
 		elif elems[0] == 'tests':
 			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}')
