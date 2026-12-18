@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"2f7096a4fbf6f46d0f493d4e29087d4f","path":"script.mfs.func.ui.mfs_ui_main"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.25","module":{"hash":"4f7408fecdba0678df34609b789bd331","path":"script.mfs.func.ui.mfs_ui_main"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends:
   - func.color.mfs_color
   - func.exports.mfs_exports
