@@ -4,6 +4,7 @@ from os import path as os_path
 
 from tranp.app.compatible.python.embed import Embed
 
+from compatible.helper.env.directories import project_dir
 from FDev.Main.Const.PackageConst import PackageConst
 
 
@@ -29,7 +30,7 @@ class Paths:
 		Returns:
 			プロジェクトルート
 		"""
-		return os_path.abspath(os_path.join(os_path.dirname(__file__), '../../../../'))
+		return project_dir()
 
 	@classmethod
 	def ProjectContentDir(cls) -> str:
