@@ -105,8 +105,8 @@ class TypeInspector:
 	def boundary_packages(cls) -> list[CP[Package]]:
 		"""Returns: 境界パッケージリスト"""
 		boundaries = [
-			DSN.joined(PackageConst.Script, App.GetProjectName()),
-			DSN.joined(PackageConst.Script, 'FDev'),
+			DSN.joined(PackageConst.Script, App.GetProjectName(), delimiter='/'),
+			DSN.joined(PackageConst.Script, 'FDev', delimiter='/'),
 		]
 		return [FindPackage(None, package_path.encode()) for package_path in boundaries]
 
