@@ -1,8 +1,7 @@
 # @see Engine/Source/Runtime/Core/Public/Misc/App.h
 
+from FDev.Main.Const.ProjectConst import ProjectConst
 from tranp.app.compatible.python.embed import Embed
-
-from App.Main.Const.ProjectConst import ProjectConst
 
 
 @Embed.alias('F', prefix=True)

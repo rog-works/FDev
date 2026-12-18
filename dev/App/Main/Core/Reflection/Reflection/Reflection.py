@@ -1,29 +1,29 @@
 from enum import Enum
 from typing import Annotated, ClassVar, override
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Convertion import safe_obj
+from FDev.Main.Core.Lang.DSN.DSN import DSN
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
+from FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeFunction import AtomTraitTypeFunction
+from FDev.Main.Core.Reflection.ClassDSN import ClassDSN
+from FDev.Main.Core.Reflection.CRCHash import CRCHash
+from FDev.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
+from FDev.Main.Core.Reflection.Entity.EntityCalls import EntityCalls
+from FDev.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
+from FDev.Main.Core.Reflection.Entity.ICppClass import ICppClass
+from FDev.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory, IReflectionModuleFactory
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import IReflectionOperation, ReflectionOperationAdaptor
+from FDev.Main.Core.Reflection.Reflection.ReflectionContext import ReflectionContext
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import NewObject, UObject
 
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.Convertion import safe_obj
-from App.Main.Core.Lang.DSN.DSN import DSN
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
-from App.Main.Core.Reflection.Atom.Trait.AtomTraitTypeFunction import AtomTraitTypeFunction
-from App.Main.Core.Reflection.ClassDSN import ClassDSN
-from App.Main.Core.Reflection.CRCHash import CRCHash
-from App.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
-from App.Main.Core.Reflection.Entity.EntityCalls import EntityCalls
-from App.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
-from App.Main.Core.Reflection.Entity.ICppClass import ICppClass
-from App.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory, IReflectionModuleFactory
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import IReflectionOperation, ReflectionOperationAdaptor
-from App.Main.Core.Reflection.Reflection.ReflectionContext import ReflectionContext
 from compatible.error import Errors
 
 
@@ -583,7 +583,7 @@ class Reflection(IReflection):
 			* 例外としてルート要素のスカラー型のみ直接代入を許容する
 			### 結果への代入
 			* XXX ServantServer内のレスポンス復元時のみ結果への代入を許容
-			* @see App.Main.Core.Net.Servant.ServantServer.invoke_in_client
+			* @see FDev.Main.Core.Net.Servant.ServantServer.invoke_in_client
 			```
 		"""
 		if not self.__assign_ok:
@@ -688,7 +688,7 @@ class Reflection(IReflection):
 	def __resolve_modules(cls) -> None:
 		"""依存モジュールを解決"""
 		if not cls.__Factory:
-			uclass = ClassDSN.from_module_path('App.Main.Core.Reflection.Reflection.Factory.ReflectionModule.ReflectionModuleFactory').resolve_class()
+			uclass = ClassDSN.from_module_path('FDev.Main.Core.Reflection.Reflection.Factory.ReflectionModule.ReflectionModuleFactory').resolve_class()
 			modules = NewObject(IReflectionModuleFactory, uclass, uclass)
 			cls.__Factory = modules.on.factory()
 			cls.__Operation = modules.on.operation()

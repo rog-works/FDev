@@ -1,17 +1,17 @@
 from typing import Annotated, override
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
+from FDev.Main.Core.Reflection.Atom.Atoms import Atoms
+from FDev.Main.Core.Reflection.Atom.AtomTrait import AtomTrait
+from FDev.Main.Core.Reflection.ClassDSN import ClassDSN
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
-from App.Main.Core.Reflection.Atom.Atoms import Atoms
-from App.Main.Core.Reflection.Atom.AtomTrait import AtomTrait
-from App.Main.Core.Reflection.ClassDSN import ClassDSN
 from compatible.error import Errors
 
 

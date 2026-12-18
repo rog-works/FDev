@@ -1,5 +1,7 @@
 from typing import Annotated
 
+from FDev.Main.Const.ProjectConst import ProjectConst
+from FDev.Main.Const.TypeConst import Classifications, Scalars
 from tranp.app.compatible.cpp.classes import double, int64, uint8
 from tranp.app.compatible.cpp.convertion import sizeof
 from tranp.app.compatible.cpp.cvar import CP
@@ -8,9 +10,6 @@ from UE5.Core.UObject.NameTypes import Name, Text
 from UE5.CoreUObject.Templates.Casts import Cast
 from UE5.CoreUObject.UObject.Object import ClassCastFlags, ClassFlags_, FindPackage, Package, PropertyFlags_, UClass, UFunction, UStruct, to_obj_trait
 from UE5.CoreUObject.UObject.UnrealType import FieldIterationFlags, FieldRange, Property
-
-from App.Main.Const.ProjectConst import ProjectConst
-from App.Main.Const.TypeConst import Classifications, Scalars
 
 
 class TypeInspector:

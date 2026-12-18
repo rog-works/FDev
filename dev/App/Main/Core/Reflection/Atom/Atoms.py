@@ -1,18 +1,17 @@
 from typing import Annotated, ClassVar
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomTypes
+from FDev.Main.Core.Reflection.Atom.AtomTrait import AtomTrait, IAtomModuleFactory, IAtomTraitFactory
+from FDev.Main.Core.Reflection.ClassDSN import ClassDSN
+from FDev.Main.Core.Reflection.TypeInspector import TypeInspector
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import NewObject, UClass, UStruct
 from UE5.CoreUObject.UObject.UnrealType import Property
-
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Atom.AtomConst import AtomTypes
-from App.Main.Core.Reflection.Atom.AtomTrait import AtomTrait, IAtomModuleFactory, IAtomTraitFactory
-from App.Main.Core.Reflection.ClassDSN import ClassDSN
-from App.Main.Core.Reflection.TypeInspector import TypeInspector
 
 
 class Atoms:
@@ -102,7 +101,7 @@ class Atoms:
 	def trait_factory(cls) -> CP[IAtomTraitFactory]:
 		"""Returns: 型情報トレイトファクトリー"""
 		if not cls.__TraitFactory:
-			uclass = ClassDSN.from_module_path('App.Main.Core.Reflection.Atom.AtomTraitFactory.AtomModuleFactory').resolve_class()
+			uclass = ClassDSN.from_module_path('FDev.Main.Core.Reflection.Atom.AtomTraitFactory.AtomModuleFactory').resolve_class()
 			cls.__TraitFactory = NewObject(IAtomModuleFactory, uclass, uclass).on.factory()
 
 		return cls.__TraitFactory.addr

@@ -6,7 +6,7 @@ class ProjectConst:
 
 	Attributes:
 		Name: プロジェクト名
-		BoundaryPackage: 境界パッケージパスリスト @see App.Main.Core.Reflection.TypeInspector.boundary_packages
+		BoundaryPackage: 境界パッケージパスリスト @see FDev.Main.Core.Reflection.TypeInspector.boundary_packages
 	"""
 	Name: ClassVar = 'FDev'
 	BoundaryPackages: ClassVar = [
@@ -25,5 +25,5 @@ class PackageConst:
 	"""
 	Script: ClassVar = '/Script'
 	Game: ClassVar = '/Game'
-	App: ClassVar = 'App'
-	AppMain: ClassVar = 'App.Main'
+	App: ClassVar = 'FDev'
+	AppMain: ClassVar = 'FDev.Main'

@@ -21,7 +21,7 @@ class PyEnviron:
 			True = 標準出力にログを出力
 		Note:
 			```
-			@see App.Main.Core.Core
+			@see FDev.Main.Core.Core
 			```
 		"""
 		return 'PYVERBOSE' in cls.environ

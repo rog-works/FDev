@@ -1,5 +1,7 @@
 from typing import ClassVar
 
+from FDev.Main.Core.Asset.AssetPaths import AssetPaths
+from FDev.Main.Core.Asset.Assets import Assets
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.Math.Color import LinearColor
@@ -64,8 +66,6 @@ from UE5.Engine.Materials.MaterialExpressionVectorParameter import MaterialExpre
 from UE5.Engine.Materials.MaterialFunction import MaterialFunction
 from UE5.Engine.Materials.MaterialParameterCollection import MaterialParameterCollection
 
-from App.Main.Core.Asset.AssetPaths import AssetPaths
-from App.Main.Core.Asset.Assets import Assets
 from compatible.error import Errors
 from const.const_asset import AssetDomains, AssetNames
 from script.mfs.core.me_types import Blends, Domains, Options, Shadings

@@ -1,17 +1,16 @@
 from enum import Enum
 from typing import Annotated, TypeAlias
 
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
+from FDev.Main.Core.Reflection.Entity.EntityCalls import EntityCalls
+from FDev.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
 from tranp.app.compatible.cpp.cvar import CP, CSP, CW
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.Misc.TVariant import TVariant
 from UE5.CoreUObject.UObject.Object import UObject
-
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
-from App.Main.Core.Reflection.Entity.EntityCalls import EntityCalls
-from App.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
 
 
 class ReflectionContext:

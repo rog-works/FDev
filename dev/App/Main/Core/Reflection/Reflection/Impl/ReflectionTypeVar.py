@@ -1,13 +1,13 @@
 from typing import override
 
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.ClassDSN import ClassDSN
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from UE5.CoreUObject.UObject.Object import UClass
 
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.ClassDSN import ClassDSN
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
-from App.Main.Core.Reflection.Reflection.Reflection import Reflection
 from compatible.error import Errors
 
 

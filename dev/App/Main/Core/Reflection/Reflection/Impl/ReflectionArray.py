@@ -1,12 +1,11 @@
 from typing import override
 
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 from tranp.app.compatible.cpp.cvar import CP, CSP
-
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Reflection import Reflection
 
 
 class ReflectionArray(Reflection):

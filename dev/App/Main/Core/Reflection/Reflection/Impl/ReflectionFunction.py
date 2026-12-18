@@ -1,15 +1,15 @@
 from typing import override
 
+from FDev.Main.Core.Lang.Convertion import safe_weak
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeFunction import AtomTraitTypeFunction
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
+from FDev.Main.Core.Reflection.Reflection.ReflectionContext import ReflectionContext
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from UE5.CoreUObject.UObject.Object import UObject
 
-from App.Main.Core.Lang.Convertion import safe_weak
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Atom.Trait.AtomTraitTypeFunction import AtomTraitTypeFunction
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Reflection import Reflection
-from App.Main.Core.Reflection.Reflection.ReflectionContext import ReflectionContext
 from compatible.error import Errors
 
 
@@ -160,7 +160,7 @@ class ReflectionFunction(Reflection):
 		Note:
 			```
 			以降、引数/戻り値の書き換えを防止
-			@see App.Main.Core.Net.Servant.ServantServer.invoke_in_client
+			@see FDev.Main.Core.Net.Servant.ServantServer.invoke_in_client
 			```
 		"""
 		self.result().on.from_json(json)

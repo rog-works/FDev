@@ -1,7 +1,7 @@
+from FDev.Main.Const.ProjectConst import PackageConst
+from FDev.Main.Core.Lang.DSN.DSN import DSN
 from UE5.Core.Misc.Paths import PackageName
 
-from App.Main.Const.ProjectConst import PackageConst
-from App.Main.Core.Lang.DSN.DSN import DSN
 from compatible.error import Errors
 from const.const_asset import AssetFormats
 

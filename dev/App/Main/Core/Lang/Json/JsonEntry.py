@@ -1,12 +1,12 @@
 from typing import Annotated
 
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes, JsonParseInfo
+from FDev.Main.Core.Lang.String import String
 from tranp.app.compatible.cpp.classes import int64
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import duck_typed
 
-from App.Main.Core.Lang.Json.JsonParser import JsonEntryTypes, JsonParseInfo
-from App.Main.Core.Lang.String import String
 from compatible.ood import OOD
 
 

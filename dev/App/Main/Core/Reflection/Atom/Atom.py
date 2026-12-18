@@ -1,5 +1,11 @@
 from typing import Annotated, ClassVar
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Convertion import safe_addr, safe_obj
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
+from FDev.Main.Core.Reflection.Atom.IAtomTrait import IAtomTrait
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP, CSP, CW
 from tranp.app.compatible.python.embed import Embed
@@ -7,12 +13,6 @@ from tranp.app.lang.annotation import duck_typed
 from UE5.CoreUObject.UObject.Object import UObject, UStruct
 from UE5.CoreUObject.UObject.UnrealType import Property
 
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.Convertion import safe_addr, safe_obj
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
-from App.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
-from App.Main.Core.Reflection.Atom.IAtomTrait import IAtomTrait
 from compatible.ood import OOD
 
 
@@ -265,7 +265,7 @@ class Atom:
 			### context(Json)について
 			* Jsonのスキーマ・属性情報を補う目的にのみ利用
 			* Json以外でこの情報に依存するのはNG
-			@see App.Main.Core.Reflection.Atom.Trait.AtomTraitJson.AtomTraitJson
+			@see FDev.Main.Core.Reflection.Atom.Trait.AtomTraitJson.AtomTraitJson
 			```
 		"""
 		return self.trait.on.length(self, context)

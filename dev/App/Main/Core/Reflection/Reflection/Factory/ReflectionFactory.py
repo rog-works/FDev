@@ -1,28 +1,28 @@
 from typing import Annotated, override
 
+from FDev.Main.Const.TypeConst import Classifications
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.Atoms import Atoms
+from FDev.Main.Core.Reflection.ClassDSN import ClassDSN
+from FDev.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
+from FDev.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
+from FDev.Main.Core.Reflection.Entity.ICppClass import ICppClass
+from FDev.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionArray import ReflectionArray
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionMap import ReflectionMap
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionObject import ReflectionObject
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionScalar import ReflectionScalar
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionStruct import ReflectionStruct
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar import ReflectionTypeVar
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import GetTransientPackage, NewObject, UClass, UObject
 
-from App.Main.Const.TypeConst import Classifications
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Atom.Atoms import Atoms
-from App.Main.Core.Reflection.ClassDSN import ClassDSN
-from App.Main.Core.Reflection.Entity.CppClassDTO import CppClassDTO
-from App.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
-from App.Main.Core.Reflection.Entity.ICppClass import ICppClass
-from App.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionArray import ReflectionArray
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionMap import ReflectionMap
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionObject import ReflectionObject
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionScalar import ReflectionScalar
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionStruct import ReflectionStruct
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar import ReflectionTypeVar
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Reflection import Reflection
 from compatible.error import Errors
 
 
@@ -136,7 +136,7 @@ class ReflectionFactory(IReflectionFactory):
 		Raises:
 			InvalidArguments: 不正なJSONを指定
 		Note:
-			復元用のキーに保存されたクラスDSNからインスタンスを復元 @see App.Main.Core.Reflection.Reflection.Impl.ReflectionObject.to_json
+			復元用のキーに保存されたクラスDSNからインスタンスを復元 @see FDev.Main.Core.Reflection.Reflection.Impl.ReflectionObject.to_json
 		"""
 		if not json.has_key('__class__'):
 			raise Errors.InvalidArguments(ReflectionFactory.restore, json)

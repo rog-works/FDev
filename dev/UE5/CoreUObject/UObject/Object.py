@@ -7,6 +7,7 @@ from importlib import import_module
 from types import TracebackType
 from typing import Annotated, Any, ClassVar, Generic, Self, TypeIs, TypeVar, cast, override
 
+from FDev.Main.Const.ProjectConst import PackageConst, ProjectConst
 from tranp.app.compatible.cpp.classes import uint64, void
 from tranp.app.compatible.cpp.cvar import CP, CRaw, CRef, CVar
 from tranp.app.compatible.python.embed import Embed
@@ -15,7 +16,6 @@ from tranp.app.lang.typehint import ClassTypehint
 from UE5.Core.UObject.NameTypes import Name
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, Abstract, EmbedKeys
 
-from App.Main.Const.ProjectConst import PackageConst, ProjectConst
 from compatible.error import Errors
 
 T_Obj = TypeVar('T_Obj', bound='UObject')

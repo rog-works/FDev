@@ -1,5 +1,10 @@
 from typing import Annotated, ClassVar, cast
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.DSN.DSN import DSN
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes, JsonParseInfo, JsonParser
+from FDev.Main.Core.Lang.String import String
 from tranp.app.compatible.cpp.classes import char, uint64, void
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
@@ -8,11 +13,6 @@ from UE5.Core.Misc.StringBuilder import StringBuilder
 from UE5.CoreUObject.UObject.Object import GenStruct
 from UE5.CoreUObject.UObject.ObjectMacros import USTRUCT
 
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.DSN.DSN import DSN
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Lang.Json.JsonParser import JsonEntryTypes, JsonParseInfo, JsonParser
-from App.Main.Core.Lang.String import String
 from compatible.cvar import unpack_shared
 from compatible.error import Errors
 from compatible.ood import OOD

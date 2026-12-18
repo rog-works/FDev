@@ -1,20 +1,19 @@
 from typing import Annotated
 
+from FDev.Main.Const.TypeConst import Classifications
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
+from FDev.Main.Core.Reflection.Entity.ICppClass import ICppClass
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionObject import ReflectionObject
+from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar import ReflectionTypeVar
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import UClass, UObject
-
-from App.Main.Const.TypeConst import Classifications
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from App.Main.Core.Reflection.Atom.Atom import Atom
-from App.Main.Core.Reflection.Entity.EntityScalar import EntityScalar
-from App.Main.Core.Reflection.Entity.ICppClass import ICppClass
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionFunction import ReflectionFunction
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionObject import ReflectionObject
-from App.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar import ReflectionTypeVar
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Reflection import Reflection
 
 
 class Reflections:
@@ -194,7 +193,7 @@ class Reflections:
 		Returns:
 			リフレクション(戻り値)
 		Note:
-			@see App.Main.Core.Net.Servant.ServantServer.invoke_in_client
+			@see FDev.Main.Core.Net.Servant.ServantServer.invoke_in_client
 		"""
 		# 関数のスキーマを利用するだけなら通常のメソッドでも実用上は問題ない XXX 濫用に当たるのでシグネチャーを検討
 		calls = cls.for_static_method(atom)

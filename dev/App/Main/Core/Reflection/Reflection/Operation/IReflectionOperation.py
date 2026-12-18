@@ -1,8 +1,7 @@
 from abc import ABCMeta, abstractmethod
 
+from FDev.Main.Const.OpConst import OpConst
 from tranp.app.compatible.cpp.cvar import CP
-
-from App.Main.Const.OpConst import OpConst
 
 
 class IReflectionOperation[T](metaclass=ABCMeta):

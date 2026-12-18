@@ -29,17 +29,17 @@ class AtomInquiries(Enum):
 		* 役割: 引数のプロパティー
 		* 対象: Function配下のPropertyのみ
 		* 初期値: False
-		* 参照: @see App.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase.AtomTraitPropBase._its
+		* 参照: @see FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase.AtomTraitPropBase._its
 		### Return
 		* 役割: 戻り値のプロパティー
 		* 対象: Function配下のPropertyのみ
 		* 初期値: False
-		* 参照: @see App.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase.AtomTraitPropBase._its
+		* 参照: @see FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase.AtomTraitPropBase._its
 		### Replicable
 		* 役割: レプリケーション対象。オブジェクト型はAddReplicatedSubobjectの対象。Replicatedに相当。Json/Scalarは例外として常にFalse
 		* 対象: 全て
 		* 初期値: False
-		* 参照: @see App.Main.Core.Net.ReplicationRegistrator.ReplicationRegistrator.each
+		* 参照: @see FDev.Main.Core.Net.ReplicationRegistrator.ReplicationRegistrator.each
 		```
 	"""
 	Param = 0

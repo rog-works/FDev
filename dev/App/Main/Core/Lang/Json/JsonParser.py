@@ -1,9 +1,8 @@
 from enum import Enum
 
+from FDev.Main.Core.Lang.String import String
 from tranp.app.compatible.cpp.classes import char
 from tranp.app.compatible.cpp.cvar import CP
-
-from App.Main.Core.Lang.String import String
 
 
 class JsonEntryTypes(Enum):

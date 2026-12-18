@@ -1,14 +1,13 @@
 from typing import override
 
+from FDev.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory, IReflectionModuleFactory
+from FDev.Main.Core.Reflection.Reflection.Factory.ReflectionFactory import ReflectionFactory
+from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
+from FDev.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import IReflectionOperation
+from FDev.Main.Core.Reflection.Reflection.Operation.ReflectionOperation import ReflectionOperation
 from tranp.app.compatible.cpp.cvar import CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS
-
-from App.Main.Core.Reflection.Reflection.Factory.IReflectionFactory import IReflectionFactory, IReflectionModuleFactory
-from App.Main.Core.Reflection.Reflection.Factory.ReflectionFactory import ReflectionFactory
-from App.Main.Core.Reflection.Reflection.IReflection import IReflection
-from App.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import IReflectionOperation
-from App.Main.Core.Reflection.Reflection.Operation.ReflectionOperation import ReflectionOperation
 
 
 @Embed.alias('U', prefix=True)

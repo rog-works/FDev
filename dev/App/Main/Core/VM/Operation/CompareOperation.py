@@ -1,4 +1,5 @@
-from App.Main.Const.OpConst import OpConst
+from FDev.Main.Const.OpConst import OpConst
+
 from compatible.error import Errors
 
 

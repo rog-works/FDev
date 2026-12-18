@@ -1,14 +1,14 @@
 from abc import abstractmethod
 from typing import Annotated
 
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import UObject
 
-from App.Main.Const.TypeConst import Classifications, Scalars
-from App.Main.Core.Lang.Json.Json import Json
-from App.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
 from compatible.error import Errors
 
 
@@ -30,32 +30,32 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def classification(self, atom: Annotated[T_Atom, Embed.immutable]) -> Classifications:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.classification"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.classification"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def scalar(self, atom: Annotated[T_Atom, Embed.immutable]) -> Scalars:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.scalar"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.scalar"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def type_name(self, atom: Annotated[T_Atom, Embed.immutable]) -> str:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.type_name"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.type_name"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def dsn(self, atom: Annotated[T_Atom, Embed.immutable]) -> str:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.dsn"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.dsn"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def its(self, atom: Annotated[T_Atom, Embed.immutable], inquiry: AtomInquiries) -> bool:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.its"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.its"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def is_same_strict(self, atom: Annotated[T_Atom, Embed.immutable], other: Annotated[T_Atom, Embed.immutable]) -> bool:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.is_same"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.is_same"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -63,12 +63,12 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def class_dsn(self, atom: Annotated[T_Atom, Embed.immutable]) -> str:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.class_dsn"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.class_dsn"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def is_a(self, atom: Annotated[T_Atom, Embed.immutable], base: Annotated[T_Atom, Embed.immutable]) -> bool:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.is_a"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.is_a"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -76,27 +76,27 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def length(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json]) -> int:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.length"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.length"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def has_key(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], key: str) -> bool:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.has_key"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.has_key"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def key_at(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], index: int) -> str:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.key_at"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.key_at"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def under_at(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], index: int) -> Annotated[T_Atom, Embed.immutable]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.under_at"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.under_at"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def under_of(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], name: str) -> Annotated[T_Atom, Embed.immutable]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.under_of"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.under_of"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -104,12 +104,12 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def has_method(self, atom: Annotated[T_Atom, Embed.immutable], method_name: str) -> bool:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.has_method"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.has_method"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def method_of(self, atom: Annotated[T_Atom, Embed.immutable], method_name: str) -> Annotated[T_Atom, Embed.immutable]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.method_of"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.method_of"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -117,12 +117,12 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def attr_at(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], object_at: CP[void], traversable: bool = True) -> CP[void]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.attr_at"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.attr_at"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def apply_to_attr(self, atom: Annotated[T_Atom, Embed.immutable], context: CP[Json], object_at: CP[void], value_at: CP[void]) -> None:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.apply_to_attr"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_to_attr"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -130,7 +130,7 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def apply_entity(self, atom: Annotated[T_Atom, Embed.immutable], object_at: CP[void], value_at: CP[void]) -> None:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.apply_entity"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_entity"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -138,17 +138,17 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def element_at(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void], index: int, traversable: bool = True) -> CP[void]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.element_at"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.element_at"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def map_key_at(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void], index: int) -> CP[void]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.map_key_at"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.map_key_at"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def apply_to_element(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void], index: int, value_at: CP[void]) -> None:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.apply_to_element"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_to_element"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -156,23 +156,23 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def count_of_elements(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void]) -> int:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.count_of_elements"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.count_of_elements"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def add_element(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void], add_explain: str) -> int:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.add_element"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.add_element"""
 		raise Errors.MustBeImplemented
 
 	# @deprecated
 	# @abstractmethod
 	# def remove_element_at(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void], index: int) -> None:
-	# 	"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.remove_element_at"""
+	# 	"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.remove_element_at"""
 	# 	raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def clear_elements(self, atom: Annotated[T_Atom, Embed.immutable], collection_at: CP[void]) -> None:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.clear_elements"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.clear_elements"""
 		raise Errors.MustBeImplemented
 
 	# endregion
@@ -180,12 +180,12 @@ class IAtomTrait[T_Atom]:
 
 	@abstractmethod
 	def invoke(self, atom: Annotated[T_Atom, Embed.immutable], receiver: CP[UObject], calls_at: CP[void]) -> None:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.invoke"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.invoke"""
 		raise Errors.MustBeImplemented
 
 	@abstractmethod
 	def result(self, atom: Annotated[T_Atom, Embed.immutable]) -> Annotated[T_Atom, Embed.immutable]:
-		"""Note: @see App.Main.Core.Reflection.Atom.Atom.Atom.result"""
+		"""Note: @see FDev.Main.Core.Reflection.Atom.Atom.Atom.result"""
 		raise Errors.MustBeImplemented
 
 	# endregion
