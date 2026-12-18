@@ -14,7 +14,7 @@ from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import GenStruct
 from UE5.CoreUObject.UObject.ObjectMacros import UPROPERTY, USTRUCT, BlueprintType
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 PI = np_pi
 

@@ -1,11 +1,11 @@
-from FDev.Main.Core.Lang.Convertion import safe_shared
-from FDev.Main.Core.Reflection.Entity.ICppClass import ICppClass
 from tranp.app.compatible.cpp.cvar import CP, CSP, CWP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import GenStruct
 from UE5.CoreUObject.UObject.ObjectMacros import USTRUCT
 
-from compatible.ood import OOD
+from compatible.lang.ood import OOD
+from FDev.Main.Core.Lang.Convertion import safe_shared
+from FDev.Main.Core.Reflection.Entity.ICppClass import ICppClass
 
 
 @Embed.struct

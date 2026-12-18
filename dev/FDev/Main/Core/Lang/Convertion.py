@@ -1,7 +1,7 @@
 from tranp.app.compatible.cpp.cvar import CP, CSP, CW
 from UE5.CoreUObject.UObject.Object import IsValidChecked, UObject
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 
 def safe_addr[T](value_at: CP[T] | None) -> CP[T]:

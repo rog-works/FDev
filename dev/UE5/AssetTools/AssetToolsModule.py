@@ -1,12 +1,12 @@
 # @see Engine/Source/Developer/AssetTools/Public/AssetToolsModule.h
 
-from FDev.Main.Const.ProjectConst import PackageConst
 from tranp.app.compatible.cpp.cvar import CP, CRef
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import NewObject, UClass, UObject
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Main.Const.ProjectConst import PackageConst
 
 
 @Embed.alias('U', prefix=True)

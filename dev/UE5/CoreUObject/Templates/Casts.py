@@ -7,7 +7,7 @@ from tranp.app.lang.annotation import deprecated
 from UE5.CoreUObject.UObject.Object import UObject
 from UE5.CoreUObject.UObject.UnrealType import Property
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 
 def Cast[T_Obj: UObject](to_class: type[T_Obj], value: CP[Any]) -> CP[T_Obj] | None:

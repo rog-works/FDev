@@ -3,7 +3,7 @@
 from tranp.app.compatible.cpp.classes import uint8
 from tranp.app.compatible.python.embed import Embed
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 
 @Embed.alias('F', prefix=True)

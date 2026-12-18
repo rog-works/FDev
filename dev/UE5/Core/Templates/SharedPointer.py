@@ -7,8 +7,8 @@ from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import deprecated
 from UE5.CoreUObject.UObject.Object import UObject
 
-from compatible.cvar import AtomicCSP
-from compatible.error import Errors
+from compatible.lang.cvar import AtomicCSP
+from compatible.lang.error import Errors
 
 T_co = TypeVar('T_co', covariant=True)
 T_Obj_co = TypeVar('T_Obj_co', bound=UObject, covariant=True)

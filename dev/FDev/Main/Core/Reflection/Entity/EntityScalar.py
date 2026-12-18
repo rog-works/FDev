@@ -1,15 +1,15 @@
 from enum import Enum
 from typing import TypeAlias
 
-from FDev.Main.Const.TypeConst import Scalars
-from FDev.Main.Core.Lang.Json.Json import Json
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.Misc.TVariant import TVariant
 
-from compatible.error import Errors
-from compatible.ood import OOD
+from compatible.lang.error import Errors
+from compatible.lang.ood import OOD
+from FDev.Main.Const.TypeConst import Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
 
 
 class EntityScalar:

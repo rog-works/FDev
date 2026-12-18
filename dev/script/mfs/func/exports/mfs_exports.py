@@ -2,7 +2,7 @@ from typing import ClassVar
 
 from tranp.app.compatible.python.embed import Embed
 
-from const.const_material import EasingIndexs, MFImages
+from compatible.const.const_material import EasingIndexs, MFImages
 from script.mfs.core.me import ME, SamplerTypes
 from script.mfs.core.me_types import float3, texture
 

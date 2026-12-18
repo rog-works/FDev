@@ -1,19 +1,19 @@
 from abc import ABCMeta, abstractmethod
 from typing import Annotated, Protocol
 
-from FDev.Main.Const.TypeConst import Classifications, Scalars
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from FDev.Main.Core.Reflection.Atom.Atom import Atom
-from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
-from FDev.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import ReflectionOperationAdaptor
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import duck_typed
 from UE5.CoreUObject.UObject.Object import UObject
 
-from compatible.ood import OOD
+from compatible.lang.ood import OOD
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
+from FDev.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import ReflectionOperationAdaptor
 
 
 class IReflection(metaclass=ABCMeta):

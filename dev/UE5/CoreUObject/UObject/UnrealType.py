@@ -14,7 +14,7 @@ from UE5.Core.UObject.NameTypes import Name, Text
 from UE5.CoreUObject.UObject.Object import ClassCastFlags, Field, GenStruct, PropertyFlags, PropertyFlags_, StaticEnum, UClass, UEnum, UFunction, UObject, UStruct
 from UE5.CoreUObject.UObject.ObjectMacros import Replicated, UEAnnoProperty
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 T_Field = TypeVar('T_Field', 'Property', UFunction)
 

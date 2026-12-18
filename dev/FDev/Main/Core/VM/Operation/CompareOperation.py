@@ -1,6 +1,5 @@
+from compatible.lang.error import Errors
 from FDev.Main.Const.OpConst import OpConst
-
-from compatible.error import Errors
 
 
 class CompareOperation:

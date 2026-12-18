@@ -1,9 +1,5 @@
 from typing import Annotated, override
 
-from FDev.Editor.Asset.AssetMaker import AssetMaker
-from FDev.Editor.Material.MIBuilder import MIBuildCommandRunner, MIBuilder
-from FDev.Main.Core.Asset.AssetPaths import AssetPaths
-from FDev.Main.Core.Lang.Json.Json import Json
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.AssetTools.AssetToolsModule import AssetToolsModule
@@ -14,7 +10,11 @@ from UE5.Editor.UnrealEd.Factories.MaterialInstanceConstantFactoryNew import Mat
 from UE5.Engine.Materials.Material import Material, MaterialInterface
 from UE5.Engine.Materials.MaterialInstanceConstant import MaterialInstanceConstant
 
-from const.const_asset import AssetDomains, AssetNames
+from compatible.const.const_asset import AssetDomains, AssetNames
+from FDev.Editor.Asset.AssetMaker import AssetMaker
+from FDev.Editor.Material.MIBuilder import MIBuildCommandRunner, MIBuilder
+from FDev.Main.Core.Asset.AssetPaths import AssetPaths
+from FDev.Main.Core.Lang.Json.Json import Json
 
 
 @Embed.alias('U', prefix=True)

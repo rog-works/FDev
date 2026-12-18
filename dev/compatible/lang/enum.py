@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import cast
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 
 class EnumAsInt:

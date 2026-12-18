@@ -4,8 +4,8 @@ from typing import ClassVar
 
 from tranp.app.compatible.python.embed import Embed
 
-from compatible.enum import EnumAsInt
-from helper.env.py_environ import PyEnviron
+from compatible.helper.env.py_environ import PyEnviron
+from compatible.lang.enum import EnumAsInt
 
 
 class Logs:

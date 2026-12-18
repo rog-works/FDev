@@ -1,8 +1,8 @@
 import math
 
-from const.const_asset import AssetSrcs
-from const.const_color import ColorCodes
-from const.const_material import EasingIndexs
+from compatible.const.const_asset import AssetSrcs
+from compatible.const.const_color import ColorCodes
+from compatible.const.const_material import EasingIndexs
 from script.mfs.func.exports.mfs_exports import exports_00
 from script.mis.core.mi_definition import DataDict, MIDefinition
 from script.mis.core.mi_params import ColorParams, IntensityParams, LayoutParams, ParamsBase

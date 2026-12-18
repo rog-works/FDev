@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from const.const_material import ParametersValues
+from compatible.const.const_material import ParametersValues
 from script.mfs.core.me import ME
 from script.mfs.core.me_types import float2, float3
 from script.mfs.func.color.mfs_color import color_blend_a, color_gradation_ab_to_c

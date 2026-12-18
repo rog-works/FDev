@@ -3,9 +3,9 @@ from collections.abc import Callable
 from types import TracebackType
 from typing import ClassVar, Self, TypeAlias, TypedDict, TypeVar
 
-from const.const_material import Layers
-from helper.schema.json_serialize import to_json
-from helper.view.relay_analyzer import RelayAnalyzer
+from compatible.const.const_material import Layers
+from compatible.helper.schema.json_serialize import to_json
+from compatible.helper.view.relay_analyzer import RelayAnalyzer
 from script.mfs.core.me_types import float3, texture
 from script.mfs.func.exports.mfs_exports import exports_ui_main
 

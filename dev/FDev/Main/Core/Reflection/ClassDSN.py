@@ -1,17 +1,17 @@
 from types import MethodType
 from typing import Annotated, ClassVar
 
-from FDev.Main.Const.ProjectConst import PackageConst
-from FDev.Main.Core.Lang.Convertion import safe_addr
-from FDev.Main.Core.Lang.DSN.DSN import DSN
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.Misc.App import App
 from UE5.CoreUObject.Templates.Casts import Cast
 from UE5.CoreUObject.UObject.Object import SoftObjectPath, SoftObjectPtr, UClass, UFunction, UObject, UStruct
 
-from compatible.error import Errors
-from compatible.ood import OOD
+from compatible.lang.error import Errors
+from compatible.lang.ood import OOD
+from FDev.Main.Const.ProjectConst import PackageConst
+from FDev.Main.Core.Lang.Convertion import safe_addr
+from FDev.Main.Core.Lang.DSN.DSN import DSN
 
 
 class ClassDSN:

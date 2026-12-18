@@ -1,10 +1,10 @@
-from FDev.Main.Core.Lang.Json.Json import Json
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import UObject
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, Abstract
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Main.Core.Lang.Json.Json import Json
 
 
 @Embed.alias('U', prefix=True)

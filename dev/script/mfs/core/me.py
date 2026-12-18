@@ -12,8 +12,8 @@ from numpy import sin as np_sin
 from numpy import tan as np_tan
 from tranp.app.lang.annotation import deprecated
 
-from compatible.error import Errors
-from const.const_material import ParametersValues
+from compatible.const.const_material import ParametersValues
+from compatible.lang.error import Errors
 from script.mfs.core.me_types import SamplerTypes, float2, float3, float4, texture
 
 T_Value = TypeVar('T_Value', float, float2, float3, float4)

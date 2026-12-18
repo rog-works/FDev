@@ -2,7 +2,7 @@ import os
 import sys
 from typing import TypedDict
 
-from helper.env.directories import project_dir
+from compatible.helper.env.directories import project_dir
 from script.bin.loader.master_loader import MasterLoader
 from script.bin.loader.mfs_loader import MFSLoader
 from script.bin.loader.mis_loader import MISLoader

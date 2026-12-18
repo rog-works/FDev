@@ -7,7 +7,7 @@ from UE5.Core.Misc.FileHelper import FileHelper
 from UE5.Core.Misc.Paths import Paths
 from UE5.Core.Serialization.BufferArchive import BufferArchive
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 
 class Files:

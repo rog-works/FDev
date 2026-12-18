@@ -6,7 +6,7 @@ from numpy import dot as np_dot
 from numpy import linalg as np_linalg
 from numpy import sqrt as np_sqrt
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 EqualThreshold = 0.001
 

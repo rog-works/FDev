@@ -1,16 +1,16 @@
 from enum import Enum
 from typing import Annotated
 
-from FDev.Editor.Material.MFBuilder import MFBuilder, MFExp
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Logs import Logs
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.cpp.function import c_func_ref
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.Math.MathFwd import PI
 from UE5.Engine.Materials.MaterialExpressionTextureSample import MaterialSamplerType
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Editor.Material.MFBuilder import MFBuilder, MFExp
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Logs import Logs
 
 
 class MFBuildCommand:

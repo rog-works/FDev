@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from const.const_material import MFImages
+from compatible.const.const_material import MFImages
 from script.mfs.core.me import ME
 from script.mfs.core.me_types import SamplerTypes, float2, texture
 from script.mfs.func.math.mfs_math import math_101, math_101_flex, math_aspect2d, math_atan2_clock, math_calc_location, math_linear_edge, math_vector_to_edge

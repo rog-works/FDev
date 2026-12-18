@@ -1,9 +1,9 @@
 from typing import Self
 
-from compatible.error import Errors
-from const.const_color import ColorCodes
-from const.const_layout import Opacities, OutlineCenters, OutlineSizes, Paddings
-from const.const_material import EasingIndexs, MFImages, SquareEdges, SquareSides
+from compatible.const.const_color import ColorCodes
+from compatible.const.const_layout import Opacities, OutlineCenters, OutlineSizes, Paddings
+from compatible.const.const_material import EasingIndexs, MFImages, SquareEdges, SquareSides
+from compatible.lang.error import Errors
 from script.mfs.core.me_types import float3, texture
 from script.mfs.func.exports.mfs_exports import exports_00, exports_ui_main
 from script.mis.core.mi_definition import MIDefinition

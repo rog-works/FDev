@@ -3,7 +3,7 @@ from typing import Annotated
 from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import deprecated
 
-from const.const_material import ParametersValues
+from compatible.const.const_material import ParametersValues
 from script.mfs.core.me import ME
 from script.mfs.core.me_types import float2
 from script.mfs.func.math.mfs_math import math_010, math_aspect2d, math_atan2_clock

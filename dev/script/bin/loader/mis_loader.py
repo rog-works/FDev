@@ -6,8 +6,8 @@ from typing import Self, override
 
 from tranp.app.lang.module import load_module
 
-from helper.env.directories import master_dir
-from helper.schema.json_serialize import to_json
+from compatible.helper.env.directories import master_dir
+from compatible.helper.schema.json_serialize import to_json
 from script.bin.loader.master_helper import MasterHelper
 from script.bin.loader.master_loader import MasterLoader
 from script.mis.core.mi_definition import DataDict

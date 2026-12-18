@@ -1,15 +1,15 @@
 from abc import abstractmethod
 from typing import Annotated
 
-from FDev.Main.Const.TypeConst import Classifications, Scalars
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.Object import UObject
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
 
 
 class IAtomTrait[T_Atom]:

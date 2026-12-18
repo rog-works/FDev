@@ -5,8 +5,8 @@ from typing import Any, ClassVar, Self, TypeAlias, TypedDict, override
 
 from tranp.app.lang.convertion import as_a
 
-from helper.schema.json_serialize import to_json
-from helper.schema.yaml_extension import yaml_load
+from compatible.helper.schema.json_serialize import to_json
+from compatible.helper.schema.yaml_extension import yaml_load
 from script.bin.loader.master_loader import MasterLoader
 
 ComDict: TypeAlias = dict[str, list[Any]]

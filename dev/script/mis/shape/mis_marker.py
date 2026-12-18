@@ -1,4 +1,4 @@
-from const.const_asset import AssetSrcs
+from compatible.const.const_asset import AssetSrcs
 from script.mfs.func.exports.mfs_exports import exports_00
 from script.mis.core.mi_definition import DataDict, MIDefinition
 from script.mis.core.mi_params import LayoutParams, ParamsBase, ShapeParams

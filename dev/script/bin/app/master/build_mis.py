@@ -1,7 +1,7 @@
 import os
 import sys
 
-from helper.schema.json_serialize import to_json
+from compatible.helper.schema.json_serialize import to_json
 from script.bin.loader.master_helper import MasterHelper
 from script.bin.loader.mis_loader import MISDefinition, MISLoader
 

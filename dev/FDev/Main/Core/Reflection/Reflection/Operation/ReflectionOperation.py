@@ -1,5 +1,11 @@
 from typing import Annotated, override
 
+from tranp.app.compatible.cpp.classes import double, int64, uint8
+from tranp.app.compatible.cpp.cvar import CP
+from tranp.app.compatible.python.embed import Embed
+from UE5.Core.UObject.NameTypes import Name, Text
+
+from compatible.lang.error import Errors
 from FDev.Main.Const.OpConst import OpConst
 from FDev.Main.Const.TypeConst import Classifications, Scalars
 from FDev.Main.Core.Lang.Json.Json import Json
@@ -10,12 +16,6 @@ from FDev.Main.Core.Reflection.Reflection.Impl.ReflectionScalar import Reflectio
 from FDev.Main.Core.Reflection.Reflection.IReflection import IReflection
 from FDev.Main.Core.Reflection.Reflection.Operation.IReflectionOperation import IReflectionOperation
 from FDev.Main.Core.VM.Operation.CompareOperation import CompareOperation
-from tranp.app.compatible.cpp.classes import double, int64, uint8
-from tranp.app.compatible.cpp.cvar import CP
-from tranp.app.compatible.python.embed import Embed
-from UE5.Core.UObject.NameTypes import Name, Text
-
-from compatible.error import Errors
 
 
 class ReflectionOperation(IReflectionOperation[IReflection]):

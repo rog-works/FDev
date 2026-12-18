@@ -1,17 +1,17 @@
 from typing import Annotated, override
 
-from FDev.Main.Const.TypeConst import Scalars
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
-from FDev.Main.Core.Reflection.CRCHash import CRCHash
-from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 from tranp.app.compatible.cpp.classes import double, int64, uint8
 from tranp.app.compatible.cpp.convertion import immutable_const_cast
 from tranp.app.compatible.cpp.cvar import CP, CSP
 from tranp.app.compatible.python.embed import Embed
 from UE5.Core.UObject.NameTypes import Name, Text
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Main.Const.TypeConst import Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonEntry import JsonEntry
+from FDev.Main.Core.Reflection.CRCHash import CRCHash
+from FDev.Main.Core.Reflection.Reflection.Reflection import Reflection
 
 
 class ReflectionScalar(Reflection):

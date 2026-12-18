@@ -2,7 +2,7 @@ import glob
 import hashlib
 import os
 
-from helper.env.directories import cache_dir, dev_dir, master_dir, script_dir
+from compatible.helper.env.directories import cache_dir, dev_dir, master_dir, script_dir
 
 
 class MasterHelper:

@@ -11,7 +11,7 @@ output_dirs:
   - ../Source/FDev/Public
 output_language: cpp:h
 di:
-  tranp.app.view.render.RendererHelperProvider: helper.view.ue_view_helper.renderer_helper_provider
+  tranp.app.view.render.RendererHelperProvider: compatible.helper.view.ue_view_helper.renderer_helper_provider
 env:
   transpiler:
     include_dirs:

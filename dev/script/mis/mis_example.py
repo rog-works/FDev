@@ -1,9 +1,9 @@
 import math
 
-from const.const_asset import AssetSrcs
-from const.const_color import ColorCodes
-from const.const_layout import Opacities
-from const.const_material import EasingIndexs, MFImages
+from compatible.const.const_asset import AssetSrcs
+from compatible.const.const_color import ColorCodes
+from compatible.const.const_layout import Opacities
+from compatible.const.const_material import EasingIndexs, MFImages
 from script.mfs.core.me_types import float3
 from script.mfs.func.exports.mfs_exports import exports_00, exports_b1, exports_ui_main
 from script.mis.core.mi_definition import DataDict, MIDefinition

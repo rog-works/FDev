@@ -4,7 +4,7 @@ from typing import Annotated, Any, Generic, TypeVarTuple
 
 from tranp.app.compatible.python.embed import Embed
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
 
 Ts = TypeVarTuple('Ts')
 

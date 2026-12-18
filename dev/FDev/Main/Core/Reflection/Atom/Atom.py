@@ -1,11 +1,5 @@
 from typing import Annotated, ClassVar
 
-from FDev.Main.Const.TypeConst import Classifications, Scalars
-from FDev.Main.Core.Lang.Convertion import safe_addr, safe_obj
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
-from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
-from FDev.Main.Core.Reflection.Atom.IAtomTrait import IAtomTrait
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP, CSP, CW
 from tranp.app.compatible.python.embed import Embed
@@ -13,7 +7,13 @@ from tranp.app.lang.annotation import duck_typed
 from UE5.CoreUObject.UObject.Object import UObject, UStruct
 from UE5.CoreUObject.UObject.UnrealType import Property
 
-from compatible.ood import OOD
+from compatible.lang.ood import OOD
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Convertion import safe_addr, safe_obj
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Lang.Json.JsonParser import JsonEntryTypes
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries
+from FDev.Main.Core.Reflection.Atom.IAtomTrait import IAtomTrait
 
 
 class Atom:

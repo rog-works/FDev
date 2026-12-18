@@ -3,7 +3,7 @@ from abc import abstractmethod
 from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import duck_typed
 
-from compatible.ood import OOD
+from compatible.lang.ood import OOD
 
 
 class ICppClass:

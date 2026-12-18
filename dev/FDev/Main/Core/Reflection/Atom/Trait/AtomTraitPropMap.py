@@ -1,18 +1,18 @@
 from typing import Annotated, override
 
-from FDev.Main.Const.TypeConst import Classifications, Scalars
-from FDev.Main.Core.Lang.Json.Json import Json
-from FDev.Main.Core.Reflection.Atom.Atom import Atom
-from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
-from FDev.Main.Core.Reflection.Atom.Atoms import Atoms
-from FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase import AtomTraitPropBase
 from tranp.app.compatible.cpp.classes import void
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.Templates.Casts import CastFieldChecked
 from UE5.CoreUObject.UObject.UnrealType import MapProperty, ScriptMapHelper
 
-from compatible.error import Errors
+from compatible.lang.error import Errors
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.Json.Json import Json
+from FDev.Main.Core.Reflection.Atom.Atom import Atom
+from FDev.Main.Core.Reflection.Atom.AtomConst import AtomInquiries, AtomTypes
+from FDev.Main.Core.Reflection.Atom.Atoms import Atoms
+from FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase import AtomTraitPropBase
 
 
 class AtomTraitPropMap(AtomTraitPropBase):

@@ -2,7 +2,7 @@ from typing import Annotated
 
 from tranp.app.compatible.python.embed import Embed
 
-from const.const_material import MFImageSizes, ParametersValues
+from compatible.const.const_material import MFImageSizes, ParametersValues
 from script.mfs.core.me import ME, SamplerTypes
 from script.mfs.core.me_types import float2, float3
 from script.mfs.func.color.mfs_color import color_gradation, color_gradation3, color_gradation_ab_to_c, color_gradation_c_to_ab, color_gradation_line_ab_to_c, color_rotation, color_spectrum

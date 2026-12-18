@@ -4,9 +4,9 @@ from abc import ABCMeta, abstractmethod
 from io import TextIOWrapper
 from typing import IO, Any
 
-from const.const_asset import AssetDomains, AssetFormats
-from helper.env.directories import cache_dir, master_dir, script_dir
-from helper.schema.json_serialize import save_json
+from compatible.const.const_asset import AssetDomains, AssetFormats
+from compatible.helper.env.directories import cache_dir, master_dir, script_dir
+from compatible.helper.schema.json_serialize import save_json
 
 
 class MasterLoader(metaclass=ABCMeta):
