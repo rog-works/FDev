@@ -1,9 +1,5 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"e0ad26cc87e79da324f3d08cdb2a3573","path":"FDev.Editor.Asset.Impl.MFAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"7cace02ab93f57b8d0ae794bad6c4024","path":"FDev.Editor.Asset.Impl.MFAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
-#include "FDev/Editor/Asset/AssetMaker.h"
-#include "FDev/Editor/Material/MFBuildCommand.h"
-#include "FDev/Editor/Material/MFBuilder.h"
-#include "FDev/Main/Core/Asset/AssetPaths.h"
 #include "AssetToolsModule.h"
 #include "UObject/Object.h"
 #include "UObject/ObjectMacros.h"
@@ -11,11 +7,15 @@
 #include "Factories/MaterialFunctionFactoryNew.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialFunction.h"
+#include "FDev/Editor/Asset/AssetMaker.h"
+#include "FDev/Editor/Material/MFBuildCommand.h"
+#include "FDev/Editor/Material/MFBuilder.h"
+#include "FDev/Main/Core/Asset/AssetPaths.h"
 #include "MFAssetMaker.generated.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "const/const_asset.h"
+// #include "compatible/const/const_asset.h"
 /**
  * アセット生成モジュール(マテリアル関数/マテリアル)
  */

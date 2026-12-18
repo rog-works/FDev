@@ -1,5 +1,6 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"91b856121d13512aff882b26d613a406","path":"FDev.Main.Core.Reflection.Reflection.Operation.ReflectionOperation"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"69da65f0699ccf2ff8c67b96028e1c60","path":"FDev.Main.Core.Reflection.Reflection.Operation.ReflectionOperation"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/NameTypes.h"
 #include "FDev/Main/Const/OpConst.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
@@ -10,13 +11,12 @@
 #include "FDev/Main/Core/Reflection/Reflection/IReflection.h"
 #include "FDev/Main/Core/Reflection/Reflection/Operation/IReflectionOperation.h"
 #include "FDev/Main/Core/VM/Operation/CompareOperation.h"
-#include "UObject/NameTypes.h"
 #include "FDev/Main/Core/Core.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/classes.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 演算モジュール(リフレクション)
  */

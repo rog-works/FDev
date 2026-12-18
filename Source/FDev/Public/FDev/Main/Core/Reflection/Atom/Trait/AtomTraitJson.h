@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"bde5256c460cbbb5c15457b392c9259f","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitJson"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"7a31a90e9548a9079f28ebf6e53e72bb","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitJson"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
@@ -13,7 +13,7 @@
 // #include "tranp/app/compatible/cpp/classes.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 型情報トレイト(JSON)
  */

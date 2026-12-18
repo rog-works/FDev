@@ -1,18 +1,18 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"811dd2ca7e58a8692a4511ab6f6e2265","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"54d0c918b03bcedee05d986201f11012","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
-#include "FDev/Main/Const/ProjectConst.h"
-#include "FDev/Main/Core/Lang/Convertion.h"
-#include "FDev/Main/Core/Lang/DSN/DSN.h"
 #include "Misc/App.h"
 #include "Templates/Casts.h"
 #include "UObject/Object.h"
+#include "FDev/Main/Const/ProjectConst.h"
+#include "FDev/Main/Core/Lang/Convertion.h"
+#include "FDev/Main/Core/Lang/DSN/DSN.h"
 #include "FDev/Main/Core/Core.h"
 // #include "types.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
-// #include "compatible/ood.h"
+// #include "compatible/lang/error.h"
+// #include "compatible/lang/ood.h"
 /**
  * クラス(構造体・クラス・関数)のDSNを管理
  * @note

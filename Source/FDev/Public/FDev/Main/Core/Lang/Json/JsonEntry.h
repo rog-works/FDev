@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"0c4f78e6762c098546c4d030e1593efe","path":"FDev.Main.Core.Lang.Json.JsonEntry"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"03a328ddd9b86758daa0e3b76afb102a","path":"FDev.Main.Core.Lang.Json.JsonEntry"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Core/Lang/Json/JsonParser.h"
 #include "FDev/Main/Core/Lang/String.h"
@@ -7,7 +7,7 @@
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
 // #include "tranp/app/lang/annotation.h"
-// #include "compatible/ood.h"
+// #include "compatible/lang/ood.h"
 /**
  * JSONエントリー
  */

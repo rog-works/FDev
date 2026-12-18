@@ -1,16 +1,16 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"2dd16ea86ee5f40157127d626767b3d3","path":"FDev.Editor.Material.MFBuildCommand"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"a6375a9864f1e8aa0fca67dec0f01614","path":"FDev.Editor.Material.MFBuildCommand"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "Math/MathFwd.h"
+#include "Materials/MaterialExpressionTextureSample.h"
 #include "FDev/Editor/Material/MFBuilder.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
 #include "FDev/Main/Core/Core.h"
-#include "Math/MathFwd.h"
-#include "Materials/MaterialExpressionTextureSample.h"
 // #include "enum.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/cpp/function.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * ビルドコマンド
  */

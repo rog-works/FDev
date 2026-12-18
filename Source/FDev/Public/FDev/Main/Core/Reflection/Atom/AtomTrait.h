@@ -1,12 +1,12 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"d80991e5e05e2bd2bc356a1401f9f65d","path":"FDev.Main.Core.Reflection.Atom.AtomTrait"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"784af1372765311ed469d29c6b4289d2","path":"FDev.Main.Core.Reflection.Atom.AtomTrait"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/Object.h"
+#include "UObject/ObjectMacros.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
 #include "FDev/Main/Core/Reflection/Atom/Atom.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"
 #include "FDev/Main/Core/Reflection/Atom/IAtomTrait.h"
-#include "UObject/Object.h"
-#include "UObject/ObjectMacros.h"
 #include "FDev/Main/Core/Core.h"
 #include "AtomTrait.generated.h"
 // #include "abc.h"
@@ -14,7 +14,7 @@
 // #include "tranp/app/compatible/cpp/classes.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 型情報トレイト(基底)
  */

@@ -1,11 +1,11 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"fceb0a88671fcb28dbc40b91fcdb4c0a","path":"FDev.Main.Core.Logs"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"a743c54ae0468d4736c2733e768c0582","path":"FDev.Main.Core.Logs"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include <functional>
 // #include "enum.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/enum.h"
-// #include "helper/env/py_environ.h"
+// #include "compatible/helper/env/py_environ.h"
+// #include "compatible/lang/enum.h"
 /**
  * ロガー
  */

@@ -1,11 +1,11 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"cbbfeeccca8b311a8cb22945eaf156ed","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"d4e52616ef70148161b44fb2d977ce1b","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "Misc/Paths.h"
 #include "FDev/Main/Const/ProjectConst.h"
 #include "FDev/Main/Core/Lang/DSN/DSN.h"
-#include "Misc/Paths.h"
 #include "FDev/Main/Core/Core.h"
-// #include "compatible/error.h"
-// #include "const/const_asset.h"
+// #include "compatible/const/const_asset.h"
+// #include "compatible/lang/error.h"
 /**
  * ユーティリティー(アセットパス)
  */

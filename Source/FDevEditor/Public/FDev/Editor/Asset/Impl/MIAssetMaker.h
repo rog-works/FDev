@@ -1,9 +1,5 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"3c871b9db5017984b8c6fe28d681719b","path":"FDev.Editor.Asset.Impl.MIAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"6ff9952225682e0cb54b6d6042384f0e","path":"FDev.Editor.Asset.Impl.MIAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
-#include "FDev/Editor/Asset/AssetMaker.h"
-#include "FDev/Editor/Material/MIBuilder.h"
-#include "FDev/Main/Core/Asset/AssetPaths.h"
-#include "FDev/Main/Core/Lang/Json/Json.h"
 #include "AssetToolsModule.h"
 #include "Templates/SharedPointer.h"
 #include "UObject/Object.h"
@@ -11,11 +7,15 @@
 #include "Factories/MaterialInstanceConstantFactoryNew.h"
 #include "Materials/Material.h"
 #include "Materials/MaterialInstanceConstant.h"
+#include "FDev/Editor/Asset/AssetMaker.h"
+#include "FDev/Editor/Material/MIBuilder.h"
+#include "FDev/Main/Core/Asset/AssetPaths.h"
+#include "FDev/Main/Core/Lang/Json/Json.h"
 #include "MIAssetMaker.generated.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "const/const_asset.h"
+// #include "compatible/const/const_asset.h"
 /**
  * アセット生成モジュール(マテリアルインスタンス)
  */

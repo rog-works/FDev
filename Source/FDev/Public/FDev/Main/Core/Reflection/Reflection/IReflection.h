@@ -1,19 +1,19 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"0849490a087fadb59a8f6cd4aedff252","path":"FDev.Main.Core.Reflection.Reflection.IReflection"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"c0b46c4051d7a48b2320bd16c009995d","path":"FDev.Main.Core.Reflection.Reflection.IReflection"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/Object.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
 #include "FDev/Main/Core/Lang/Json/JsonEntry.h"
 #include "FDev/Main/Core/Reflection/Atom/Atom.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"
 #include "FDev/Main/Core/Reflection/Reflection/Operation/IReflectionOperation.h"
-#include "UObject/Object.h"
 // #include "abc.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/classes.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
 // #include "tranp/app/lang/annotation.h"
-// #include "compatible/ood.h"
+// #include "compatible/lang/ood.h"
 /**
  * リフレクション(インターフェイス)
  */

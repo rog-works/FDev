@@ -1,5 +1,8 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"f67b25be661985cb58bbb0042345e75d","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropStruct"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"cf64f9375544087eb22ac0f125c5a7dc","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropStruct"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "Templates/Casts.h"
+#include "UObject/Object.h"
+#include "UObject/UnrealType.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
 #include "FDev/Main/Core/Reflection/Atom/Atom.h"
@@ -7,16 +10,13 @@
 #include "FDev/Main/Core/Reflection/Atom/Atoms.h"
 #include "FDev/Main/Core/Reflection/Atom/Trait/AtomTraitPropBase.h"
 #include "FDev/Main/Core/Reflection/ClassDSN.h"
-#include "Templates/Casts.h"
-#include "UObject/Object.h"
-#include "UObject/UnrealType.h"
 #include "FDev/Main/Core/Core.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/classes.h"
 // #include "tranp/app/compatible/cpp/convertion.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 型情報トレイト(プロパティー/構造体)
  */

@@ -1,5 +1,6 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"fce12e93fa21c016c63c04bb24d8795c","path":"FDev.Main.Core.Reflection.Atom.AtomTraitFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"5db8440459151a13a4c3148a252c8e01","path":"FDev.Main.Core.Reflection.Atom.AtomTraitFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/ObjectMacros.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomTrait.h"
 #include "FDev/Main/Core/Reflection/Atom/Trait/AtomTraitJson.h"
@@ -14,13 +15,12 @@
 #include "FDev/Main/Core/Reflection/Atom/Trait/AtomTraitTypeObject.h"
 #include "FDev/Main/Core/Reflection/Atom/Trait/AtomTraitTypeStruct.h"
 #include "FDev/Main/Core/Reflection/Atom/Trait/AtomTraitTypeTypeVar.h"
-#include "UObject/ObjectMacros.h"
 #include "FDev/Main/Core/Core.h"
 #include "AtomTraitFactory.generated.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 型情報トレイトファクトリー
  */

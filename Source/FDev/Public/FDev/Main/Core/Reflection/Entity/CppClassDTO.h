@@ -1,13 +1,13 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"f1734ce0ce437b3e3da9e9ad0af5eb67","path":"FDev.Main.Core.Reflection.Entity.CppClassDTO"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"47ddd49c2f8510a1ac4e482523393039","path":"FDev.Main.Core.Reflection.Entity.CppClassDTO"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
-#include "FDev/Main/Core/Lang/Convertion.h"
-#include "FDev/Main/Core/Reflection/Entity/ICppClass.h"
 #include "UObject/Object.h"
 #include "UObject/ObjectMacros.h"
+#include "FDev/Main/Core/Lang/Convertion.h"
+#include "FDev/Main/Core/Reflection/Entity/ICppClass.h"
 #include "CppClassDTO.generated.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/ood.h"
+// #include "compatible/lang/ood.h"
 /**
  * C++クラスDTO
  * @note

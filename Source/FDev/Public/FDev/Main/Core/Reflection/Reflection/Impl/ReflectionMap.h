@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"353e80e492b61f4b46a33e274131e7d2","path":"FDev.Main.Core.Reflection.Reflection.Impl.ReflectionMap"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"8639162e33bd14555e2aa9ef651401fb","path":"FDev.Main.Core.Reflection.Reflection.Impl.ReflectionMap"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
@@ -11,7 +11,7 @@
 #include "FDev/Main/Core/Core.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * リフレクション(連想配列)
  */

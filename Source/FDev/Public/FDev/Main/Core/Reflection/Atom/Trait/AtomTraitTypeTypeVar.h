@@ -1,20 +1,20 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"afe27e5c240e40d5724ccbcacc6794b2","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"dad32e91483c20945cf36ce5bca22cf8","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/NameTypes.h"
+#include "Templates/Casts.h"
+#include "UObject/Object.h"
+#include "UObject/UnrealType.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Reflection/Atom/Atom.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"
 #include "FDev/Main/Core/Reflection/Atom/Atoms.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomTrait.h"
 #include "FDev/Main/Core/Reflection/ClassDSN.h"
-#include "UObject/NameTypes.h"
-#include "Templates/Casts.h"
-#include "UObject/Object.h"
-#include "UObject/UnrealType.h"
 #include "FDev/Main/Core/Core.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 型情報トレイト(タイプ変数)
  */

@@ -1,8 +1,8 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"bfa40af174f4ddf9e9e1d7836d5b2f2b","path":"FDev.Main.Core.VM.Operation.CompareOperation"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"9f77beab556ae0c969d2cef17459d4fc","path":"FDev.Main.Core.VM.Operation.CompareOperation"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Const/OpConst.h"
 #include "FDev/Main/Core/Core.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  * 比較演算モジュール
  */

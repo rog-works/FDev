@@ -1,9 +1,9 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"96c40442bd8547e616ca330dc39c48af","path":"FDev.Main.Core.Lang.Convertion"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"ee23434751f22a639d2e1d9d7f2c8670","path":"FDev.Main.Core.Lang.Convertion"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/Object.h"
 #include "FDev/Main/Core/Core.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
-// #include "compatible/error.h"
+// #include "compatible/lang/error.h"
 /**
  *
  * @param value_at 値(アドレス)
