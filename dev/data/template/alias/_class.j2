@@ -1,11 +1,11 @@
-{%- if fullyname.startswith(env_get('app_name')) and fullyname.split('#')[1].count('.') == 0 -%}
+{%- if fullyname.startswith('FDev.') and fullyname.split('#')[1].count('.') == 0 -%}
 	{%- if fullyname.split('#')[1] not in ['String', 'Logs', 'CoreError'] -%}
 		{%- if prefix -%}
-			{{ alias }}{{ env_get('app_name') }}{{ original }}
+			{{ alias }}FDev{{ original }}
 		{%- elif alias -%}
-			{{ env_get('app_name') }}{{ alias }}
+			FDev{{ alias }}
 		{%- else -%}
-			{{ env_get('app_name') }}{{ original }}
+			FDev{{ original }}
 		{%- endif -%}
 	{%- else -%}
 		{% include('alias/_other.j2') %}
