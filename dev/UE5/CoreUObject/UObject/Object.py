@@ -12,6 +12,7 @@ from tranp.app.compatible.cpp.cvar import CP, CRaw, CRef, CVar
 from tranp.app.compatible.python.embed import Embed
 from tranp.app.lang.annotation import deprecated
 from tranp.app.lang.typehint import ClassTypehint
+from UE5.Core.Misc.App import App
 from UE5.Core.UObject.NameTypes import Name
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, Abstract, EmbedKeys
 
@@ -515,7 +516,7 @@ class UStruct(UObject):
 	@override
 	def GetPathName(self) -> str:
 		"""Returns: DSN"""
-		return f'{PackageConst.Script}/{ProjectConst.Name}.{self.GetName()}'
+		return f'{PackageConst.Script}/{App.GetProjectName()}.{self.GetName()}'
 
 	@override
 	def GetClass(self) -> 'CP[UClass]':
@@ -987,11 +988,11 @@ class Objects:
 		"""Args: utype: 型情報 Returns: パッケージ"""
 		elems = utype.on.origin.__module__.split('.')
 		if elems[0] == ProjectConst.AppRoot and elems[1] == 'Main':
-			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}')
+			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
 		elif elems[0] == ProjectConst.AppRoot and elems[1] != 'Main':
-			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}{elems[1]}')
+			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}{elems[1]}')
 		elif elems[0] == 'tests':
-			return cls.package_by_name(f'{PackageConst.Script}/{ProjectConst.Name}')
+			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
 		else:
 			return cls.package_by_name(f'{PackageConst.Script}/{elems[1]}')
 
