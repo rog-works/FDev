@@ -1,15 +1,19 @@
 from typing import Annotated
 
-from FDev.Main.Const.ProjectConst import ProjectConst
-from FDev.Main.Const.TypeConst import Classifications, Scalars
 from tranp.app.compatible.cpp.classes import double, int64, uint8
 from tranp.app.compatible.cpp.convertion import sizeof
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
+from UE5.Core.Misc.App import App
 from UE5.Core.UObject.NameTypes import Name, Text
 from UE5.CoreUObject.Templates.Casts import Cast
 from UE5.CoreUObject.UObject.Object import ClassCastFlags, ClassFlags_, FindPackage, Package, PropertyFlags_, UClass, UFunction, UStruct, to_obj_trait
 from UE5.CoreUObject.UObject.UnrealType import FieldIterationFlags, FieldRange, Property
+
+from FDev.Main.Const.PackageConst import PackageConst
+from FDev.Main.Const.ProjectConst import ProjectConst
+from FDev.Main.Const.TypeConst import Classifications, Scalars
+from FDev.Main.Core.Lang.DSN.DSN import DSN
 
 
 class TypeInspector:
@@ -101,7 +105,11 @@ class TypeInspector:
 	@classmethod
 	def boundary_packages(cls) -> list[CP[Package]]:
 		"""Returns: 境界パッケージリスト"""
-		return [FindPackage(None, package_path.encode()) for package_path in ProjectConst.BoundaryPackages]
+		boundaries = [
+			DSN.joined(PackageConst.Script, App.GetProjectName()),
+			DSN.joined(PackageConst.Script, 'FDev'),
+		]
+		return [FindPackage(None, package_path.encode()) for package_path in boundaries]
 
 	@classmethod
 	def allow_method(cls, ufunc: CP[UFunction]) -> bool:
