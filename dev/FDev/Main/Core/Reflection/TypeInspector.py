@@ -11,7 +11,6 @@ from UE5.CoreUObject.UObject.Object import ClassCastFlags, ClassFlags_, FindPack
 from UE5.CoreUObject.UObject.UnrealType import FieldIterationFlags, FieldRange, Property
 
 from FDev.Main.Const.PackageConst import PackageConst
-from FDev.Main.Const.ProjectConst import ProjectConst
 from FDev.Main.Const.TypeConst import Classifications, Scalars
 from FDev.Main.Core.Lang.DSN.DSN import DSN
 

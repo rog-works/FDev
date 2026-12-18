@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"5ed62b88675985d5431ae9d49a3cf33c","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"8b465f158b48ed25b49b865a5a930250","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "UObject/NameTypes.h"
@@ -6,7 +6,6 @@
 #include "UObject/Object.h"
 #include "UObject/UnrealType.h"
 #include "FDev/Main/Const/PackageConst.h"
-#include "FDev/Main/Const/ProjectConst.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/DSN/DSN.h"
 #include "FDev/Main/Core/Core.h"
