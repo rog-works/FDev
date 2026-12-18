@@ -3,7 +3,7 @@ from os import path as os_path
 
 def project_dir() -> str:
 	"""Returns: ディレクトリー(ルート)"""
-	return os_path.abspath(os_path.join(os_path.dirname(__file__), '../../../'))
+	return os_path.abspath(os_path.join(os_path.dirname(__file__), '../../../../'))
 
 
 def dev_dir() -> str:
