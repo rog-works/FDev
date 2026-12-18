@@ -80,7 +80,7 @@ aliases.tranp.app.compatible.cpp.cvar#CSP.release: Releas
 aliases.tranp.app.compatible.cpp.cvar#CUP.release: Release
 aliases.tranp.app.compatible.cpp.cvar#CWP.available: IsValid
 aliases.tranp.app.compatible.cpp.cvar#CWP.inavailable: expired
-# App
+# FDev
 # UE
 aliases.UE5.CoreUObject.UObject.UnrealType#FieldIterationFlags.None_: None
 aliases.UE5.Engine.Kismet.KismetSystemLibrary#TraceTypeQuery.Visibility: TraceTypeQuery1
@@ -89,6 +89,7 @@ aliases.UE5.Engine.Kismet.KismetSystemLibrary#DrawDebugTrace.Type.None_: None
 # @see dsn.translation.import_dsn
 # lang
 imports.collections.abc: '#include <functional>'
-# App
+# FDev
+imports.FDev.Main.Core.Logs: '#include "FDev/Main/Core/Core.h"'
 # UE
 imports.UE5.UMG.Blueprint.UserWidget: '#include "Blueprint/WidgetTree.h"'
