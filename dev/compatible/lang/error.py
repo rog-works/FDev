@@ -4,12 +4,19 @@ from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
 
 
-@Embed.alias('CoreError')
-class CompatibleError(Exception):
-	"""互換用の基底クラス"""
+@Embed.python
+class CoreError(Exception):
+	"""例外(アプリケーション) @python
 
-	@Embed.alias('message')
-	def __str__(self) -> str:
+	Note:
+		```
+		* Python上の例外基底クラス。トランスパイルによって置き換え
+		@see App.Main.Core.CoreError.CoreError
+		@see data/template/statement/throw.j2
+		```
+	"""
+
+	def message(self) -> str:
 		"""Returns: エラーメッセージ"""
 		return super().__str__()
 
@@ -17,7 +24,7 @@ class CompatibleError(Exception):
 class Errors:
 	# region 基底
 
-	class Base(CompatibleError):
+	class Base(CoreError):
 		"""アプリケーション例外の基底クラス"""
 
 		def __init__(self, *args: object) -> None:

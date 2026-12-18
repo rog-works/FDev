@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"bedfcdd5014c81a8bd42d7c8ab7d1029","path":"FDev.Editor.Bin.AssetMakerCommandlet"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"cff1329adc01ba9714c9dc4b51c2eae4","path":"FDev.Editor.Bin.AssetMakerCommandlet"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/ObjectMacros.h"
 #include "Commandlets/Commandlet.h"

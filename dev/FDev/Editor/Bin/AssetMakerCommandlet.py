@@ -6,7 +6,7 @@ from tranp.app.compatible.python.embed import Embed
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS
 from UE5.Engine.Commandlets.Commandlet import Commandlet
 
-from compatible.lang.error import CompatibleError
+from compatible.lang.error import CoreError
 from FDev.Editor.Asset.AssetMakerFactory import AssetMakerFactory
 from FDev.Main.Core.Logs import Logs
 
@@ -79,8 +79,8 @@ class AssetMakerCommandlet(Commandlet):
 			force, args = self.parse_args(argv)
 			for tag, target in args:
 				self.make_asset(tag, target, force)
-		except CompatibleError as e:
-			Logs.error(AssetMakerCommandlet.Main, e.__str__())
+		except CoreError as e:
+			Logs.error(AssetMakerCommandlet.Main, e.message())
 			raise
 
 		return 0

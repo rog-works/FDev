@@ -9,7 +9,7 @@ class CoreError(Exception):
 	Note:
 		```
 		* トランスパイル後に参照されるクラスのため、Python上は原則使用禁止
-		@see compatible.error.CompatibleError
+		@see compatible.lang.error.CoreError
 		@see data/template/statement/throw.j2
 		```
 	"""
