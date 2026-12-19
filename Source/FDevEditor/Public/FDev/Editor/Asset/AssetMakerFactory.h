@@ -1,12 +1,13 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"1d73e566ad7ef8247cee2b8a3458f9a0","path":"FDev.Editor.Asset.AssetMakerFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"cc119060e910415bbcdad48dcb426b3e","path":"FDev.Editor.Asset.AssetMakerFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
+#include "UObject/Object.h"
+#include "UObject/ObjectMacros.h"
 #include "FDev/Editor/Asset/AssetMaker.h"
 #include "FDev/Editor/Asset/Impl/MFAssetMaker.h"
 #include "FDev/Editor/Asset/Impl/MIAssetMaker.h"
-#include "FDev/Main/Core/Asset/Assets.h"
-#include "FDev/Main/Core/Asset/AssetStorageImpl.h"
-#include "UObject/Object.h"
-#include "UObject/ObjectMacros.h"
+#include "FDev/Editor/Asset/Impl/ParametersAssetMaker.h"
+#include "FDev/Main/Core/Lang/DI/DIProvider.h"
+#include "FDev/Main/Core/Lang/DI/Locator.h"
 #include "AssetMakerFactory.generated.h"
 // #include "enum.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
@@ -22,11 +23,11 @@ class FDEVEDITOR_API UFDevAssetMakerFactory : public UObject {
 	/**
 	 * アセット生成モジュールを生成
 	 * @param tag モジュールタグ
-	 * @param outer 管理オブジェクト
+	 * @param locator ロケーター
 	 * @return アセット生成モジュール
 	 */
-	static UFDevAssetMaker* create(const FString& tag, UObject* outer) {
-		return UFDevAssetMakerFactory::from_class(UFDevAssetMakerFactory::to_uclass(tag), outer);
+	static UFDevAssetMaker* create(const FString& tag, UFDevLocator* locator) {
+		return CastChecked<UFDevAssetMaker>(locator->factory(UFDevAssetMakerFactory::to_uclass(tag)));
 	}
 	public:
 	/**
@@ -37,20 +38,16 @@ class FDEVEDITOR_API UFDevAssetMakerFactory : public UObject {
 	 */
 	UFUNCTION(BlueprintCallable, meta=(DefaultToSelf="outer"))
 	static UFDevAssetMaker* from_class(UClass* uclass, UObject* outer) {
-		UFDevAssetMaker* instance = NewObject<UFDevAssetMaker>(outer, uclass);
-		instance->injection(UFDevAssetMakerFactory::new_assets(outer));
-		return instance;
+		return CastChecked<UFDevAssetMaker>(UFDevAssetMakerFactory::new_locator(outer)->factory(uclass));
 	}
 	public:
 	/**
 	 *
 	 * @param outer 管理オブジェクト
-	 * @return アセットマネージャー
+	 * @return ロケーター
 	 */
-	static UFDevAssets* new_assets(UObject* outer) {
-		UFDevAssets* assets = NewObject<UFDevAssets>(outer);
-		assets->injection(NewObject<UFDevAssetStorageImpl>(outer), NewObject<UFDevMasterStorageImpl>(outer));
-		return assets;
+	static UFDevLocator* new_locator(UObject* outer) {
+		return FDevDIProvider::new_di_default(outer);
 	}
 	public:
 	/**
@@ -62,6 +59,7 @@ class FDEVEDITOR_API UFDevAssetMakerFactory : public UObject {
 		static TMap<FString, UClass*> to_uclasses = {
 			{"mfs", UFDevMFAssetMaker::StaticClass()},
 			{"mis", UFDevMIAssetMaker::StaticClass()},
+			{"parameters", UFDevParametersAssetMaker::StaticClass()},
 		};
 		return to_uclasses[tag];
 	}
