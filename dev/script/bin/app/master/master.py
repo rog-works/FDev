@@ -3,6 +3,7 @@ import sys
 from typing import TypedDict
 
 from compatible.helper.env.directories import project_dir
+from script.bin.loader.di_loader import DILoader
 from script.bin.loader.master_loader import MasterLoader
 from script.bin.loader.mfs_loader import MFSLoader
 from script.bin.loader.mis_loader import MISLoader
@@ -75,6 +76,7 @@ class App:
 	def loaders(self) -> list[type[MasterLoader]]:
 		"""Returns: マスターローダーリスト"""
 		return [
+			DILoader,
 			MFSLoader,
 			MISLoader,
 		]
