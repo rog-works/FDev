@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"8b465f158b48ed25b49b865a5a930250","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"e37a3a4f1e2997a9a026b4b642fa992f","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "UObject/NameTypes.h"
@@ -131,8 +131,8 @@ class FDevTypeInspector {
 	 */
 	static TArray<UPackage*> boundary_packages() {
 		TArray<FString> boundaries = {
-			{FDevDSN::joined(FDevPackageConst::Script, FApp::GetProjectName())},
-			{FDevDSN::joined(FDevPackageConst::Script, "FDev")},
+			{FDevDSN::joined(FDevPackageConst::Script, FApp::GetProjectName(), "/")},
+			{FDevDSN::joined(FDevPackageConst::Script, "FDev", "/")},
 		};
 		return [&]() -> TArray<UPackage*> {
 			TArray<UPackage*> l_ret;
