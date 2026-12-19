@@ -10,5 +10,5 @@
 		"Saved/": true,
 	},
 	// UE用の設定
-	"FDev.ue_path": "${workspaceFolder}\\..\\..\\UE_5.8"
+	"UE.path": "${workspaceFolder}\\..\\..\\UE_5.8"
 }

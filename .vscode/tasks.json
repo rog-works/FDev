@@ -16,7 +16,7 @@
 			"command": "C:/Windows/System32/cmd.exe",
 			"args": [
 				"//c",
-				"'${config:FDev.ue_path}\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe'",
+				"'${config:UE.path}\\Engine\\Binaries\\Win64\\UnrealEditor-Cmd.exe'",
 				"'${workspaceFolder}\\${workspaceFolderBasename}.uproject'",
 				"-run=FDevAssetMakerCommandlet",
 				"-Maker=\"mfs, mis\"",
@@ -24,7 +24,7 @@
 			"problemMatcher": "$msCompile",
 			"type": "shell",
 			"options": {
-				"cwd": "${config:FDev.ue_path}"
+				"cwd": "${config:UE.path}"
 			},
 		},
 		{
