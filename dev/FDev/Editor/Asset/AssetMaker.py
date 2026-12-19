@@ -1,5 +1,6 @@
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
+from tranp.app.lang.annotation import duck_typed
 from UE5.AssetRegistry.AssetRegistry.AssetRegistryModule import AssetRegistryModule
 from UE5.CoreUObject.UObject.Object import CreatePackage, ObjectFlags_, Package, UObject, to_obj_trait
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, UFUNCTION, Abstract, BlueprintCallable, BlueprintType
@@ -9,6 +10,7 @@ from compatible.lang.error import Errors
 from FDev.Main.Core.Asset.AssetPaths import AssetPaths
 from FDev.Main.Core.Asset.Assets import Assets
 from FDev.Main.Core.Lang.Convertion import safe_addr
+from FDev.Main.Core.Lang.DI.Locator import InjectionProtocol
 from FDev.Main.Core.Logs import Logs
 
 
@@ -24,6 +26,8 @@ class AssetMaker(UObject):
 		super().__init__()
 		self.__assets = None
 
+	@duck_typed(InjectionProtocol.injection)
+	@UFUNCTION()
 	def injection(self, assets: CP[Assets]) -> None:
 		"""依存を注入"""
 		self.__assets = assets
