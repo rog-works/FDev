@@ -17,6 +17,7 @@ from UE5.Core.UObject.NameTypes import Name
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, Abstract, EmbedKeys
 
 from compatible.lang.error import Errors
+from FDev.Main.Const.FDevConst import FDevConst
 from FDev.Main.Const.PackageConst import PackageConst
 from FDev.Main.Const.ProjectConst import ProjectConst
 
@@ -986,15 +987,19 @@ class Objects:
 	@classmethod
 	def package_by_utype(cls, utype: CP[UStruct]) -> CP[Package]:
 		"""Args: utype: 型情報 Returns: パッケージ"""
-		elems = utype.on.origin.__module__.split('.')
-		if elems[0] == ProjectConst.AppRoot and elems[1] == 'Main':
+		module_path = utype.on.origin.__module__
+		if module_path.startswith(ProjectConst.AppMain):
 			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
-		elif elems[0] == ProjectConst.AppRoot and elems[1] != 'Main':
-			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}{elems[1]}')
-		elif elems[0] == 'tests':
+		elif module_path.startswith(ProjectConst.AppRoot):
+			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}{module_path.split('.')[1]}')
+		elif module_path.startswith(FDevConst.FDevMain):
+			return cls.package_by_name(f'{PackageConst.Script}/{FDevConst.FDevRoot}')
+		elif module_path.startswith(FDevConst.FDevRoot):
+			return cls.package_by_name(f'{PackageConst.Script}/{FDevConst.FDevRoot}{module_path.split('.')[1]}')
+		elif module_path.startswith('tests'):
 			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
 		else:
-			return cls.package_by_name(f'{PackageConst.Script}/{elems[1]}')
+			return cls.package_by_name(f'{PackageConst.Script}/{module_path.split('.')[1]}')
 
 	@classmethod
 	def package_by_name(cls, package_name: str) -> CP[Package]:
