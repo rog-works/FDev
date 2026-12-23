@@ -763,20 +763,13 @@ class UEnum:
 class SoftObjectPath:
 	"""ソフトオブジェクトパス @see Public/UObject/SoftObjectPath.h"""
 
-	_dsn: str
-
 	def __init__(self, dsn: str) -> None:
 		"""インスタンスを生成
 
 		Args:
 			dsn: DSN
 		"""
-		# @python
-		self._dsn = dsn
-
-	def ToString(self) -> str:
-		"""str: 文字列表現"""
-		return self._dsn
+		...
 
 
 @Embed.alias('T', prefix=True)
@@ -991,15 +984,15 @@ class Objects:
 		if module_path.startswith(ProjectConst.AppMain):
 			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
 		elif module_path.startswith(ProjectConst.AppRoot):
-			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}{module_path.split('.')[1]}')
+			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}{module_path.split(".")[1]}')
 		elif module_path.startswith(FDevConst.FDevMain):
 			return cls.package_by_name(f'{PackageConst.Script}/{FDevConst.FDevRoot}')
 		elif module_path.startswith(FDevConst.FDevRoot):
-			return cls.package_by_name(f'{PackageConst.Script}/{FDevConst.FDevRoot}{module_path.split('.')[1]}')
+			return cls.package_by_name(f'{PackageConst.Script}/{FDevConst.FDevRoot}{module_path.split(".")[1]}')
 		elif module_path.startswith('tests'):
 			return cls.package_by_name(f'{PackageConst.Script}/{App.GetProjectName()}')
 		else:
-			return cls.package_by_name(f'{PackageConst.Script}/{module_path.split('.')[1]}')
+			return cls.package_by_name(f'{PackageConst.Script}/{module_path.split(".")[1]}')
 
 	@classmethod
 	def package_by_name(cls, package_name: str) -> CP[Package]:

@@ -146,7 +146,10 @@ class ClassDSN:
 			module_path = self.dsn.split('#')[0]
 			asset_path, type_name, method_name = ClassDSN.break_dsn(self.dsn)
 			resolver = SoftObjectPtr[UStruct](SoftObjectPath(self.build_ue_class_path(asset_path, type_name, method_name)))
-			utype = safe_addr(resolver.LoadSynchronous(module_path, type_name, method_name))
+			utype = resolver.LoadSynchronous(module_path, type_name, method_name)
+			if not utype:
+				raise Errors.NotFound(ClassDSN.resolve_type, self)
+
 			ClassDSN.__HashToUTypes[self.__hash] = utype
 
 		return ClassDSN.__HashToUTypes[self.__hash]
