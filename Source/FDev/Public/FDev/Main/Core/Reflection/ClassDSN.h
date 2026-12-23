@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"9ffac9522a924d83b6fa77855ea8f8ac","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"00ed3b5bdc215530219e7b6228598c59","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "Templates/Casts.h"
@@ -150,7 +150,7 @@ class FDevClassDSN {
 		} else if (asset_path.StartsWith(FDevProjectConst::AppRoot)) {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::joined(FApp::GetProjectName(), FDevDSN::pick(asset_path, 1), ""), "/"), type_name, method_name};
 		} else if (asset_path.StartsWith(FDevFDevConst::FDevMain)) {
-			return {FDevDSN::joined(FDevPackageConst::Script, FDevFDevConst::FDevMain, "/"), type_name, method_name};
+			return {FDevDSN::joined(FDevPackageConst::Script, FDevFDevConst::FDevRoot, "/"), type_name, method_name};
 		} else if (asset_path.StartsWith(FDevFDevConst::FDevRoot)) {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::joined(FDevFDevConst::FDevRoot, FDevDSN::pick(asset_path, 1), ""), "/"), type_name, method_name};
 		} else {

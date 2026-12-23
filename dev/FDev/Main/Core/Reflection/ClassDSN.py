@@ -192,7 +192,7 @@ class ClassDSN:
 		elif asset_path.startswith(ProjectConst.AppRoot):
 			return DSN.joined(PackageConst.Script, DSN.joined(App.GetProjectName(), DSN.pick(asset_path, 1), ''), '/'), type_name, method_name
 		elif asset_path.startswith(FDevConst.FDevMain):
-			return DSN.joined(PackageConst.Script, FDevConst.FDevMain, '/'), type_name, method_name
+			return DSN.joined(PackageConst.Script, FDevConst.FDevRoot, '/'), type_name, method_name
 		elif asset_path.startswith(FDevConst.FDevRoot):
 			return DSN.joined(PackageConst.Script, DSN.joined(FDevConst.FDevRoot, DSN.pick(asset_path, 1), ''), '/'), type_name, method_name
 		else:
