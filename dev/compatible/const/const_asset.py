@@ -21,6 +21,7 @@ class AssetDomains(Enum):
 class AssetNames(Enum):
 	"""アセットの名前"""
 	# マスター
+	DI = 'di'
 	MFs = 'mfs'
 	MIs = 'mis'
 	# マテリアル

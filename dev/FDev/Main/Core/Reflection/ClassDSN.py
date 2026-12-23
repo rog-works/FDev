@@ -9,6 +9,7 @@ from UE5.CoreUObject.UObject.Object import SoftObjectPath, SoftObjectPtr, UClass
 
 from compatible.lang.error import Errors
 from compatible.lang.ood import OOD
+from FDev.Main.Const.FDevConst import FDevConst
 from FDev.Main.Const.PackageConst import PackageConst
 from FDev.Main.Const.ProjectConst import ProjectConst
 from FDev.Main.Core.Lang.Convertion import safe_addr
@@ -145,7 +146,10 @@ class ClassDSN:
 			module_path = self.dsn.split('#')[0]
 			asset_path, type_name, method_name = ClassDSN.break_dsn(self.dsn)
 			resolver = SoftObjectPtr[UStruct](SoftObjectPath(self.build_ue_class_path(asset_path, type_name, method_name)))
-			utype = safe_addr(resolver.LoadSynchronous(module_path, type_name, method_name))
+			utype = resolver.LoadSynchronous(module_path, type_name, method_name)
+			if not utype:
+				raise Errors.NotFound(ClassDSN.resolve_type, self)
+
 			ClassDSN.__HashToUTypes[self.__hash] = utype
 
 		return ClassDSN.__HashToUTypes[self.__hash]
@@ -187,6 +191,10 @@ class ClassDSN:
 			return DSN.joined(PackageConst.Script, App.GetProjectName(), '/'), type_name, method_name
 		elif asset_path.startswith(ProjectConst.AppRoot):
 			return DSN.joined(PackageConst.Script, DSN.joined(App.GetProjectName(), DSN.pick(asset_path, 1), ''), '/'), type_name, method_name
+		elif asset_path.startswith(FDevConst.FDevMain):
+			return DSN.joined(PackageConst.Script, FDevConst.FDevRoot, '/'), type_name, method_name
+		elif asset_path.startswith(FDevConst.FDevRoot):
+			return DSN.joined(PackageConst.Script, DSN.joined(FDevConst.FDevRoot, DSN.pick(asset_path, 1), ''), '/'), type_name, method_name
 		else:
 			return DSN.joined(PackageConst.Script, DSN.pick(asset_path, 1), '/'), type_name, method_name
 
@@ -233,7 +241,12 @@ class ClassDSN:
 		Returns:
 			クラスのアセットパス
 		"""
-		if asset_path.startswith(PackageConst.Script):
+		if asset_path.startswith(FDevConst.FDevScript):
+			if len(method_name) > 0:
+				return "Class '{asset}.{fdev}{type}:{method}'".format(asset=asset_path, fdev=FDevConst.FDevRoot, type=type_name, method=method_name)
+			else:
+				return "Class '{asset}.{fdev}{type}'".format(asset=asset_path, fdev=FDevConst.FDevRoot, type=type_name)
+		elif asset_path.startswith(PackageConst.Script):
 			if len(method_name) > 0:
 				return "Class '{asset}.{type}:{method}'".format(asset=asset_path, type=type_name, method=method_name)
 			else:

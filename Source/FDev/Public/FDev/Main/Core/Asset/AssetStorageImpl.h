@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"b3d30a475412f1540d5aed9b5841cd45","path":"FDev.Main.Core.Asset.AssetStorageImpl"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"ee05ab4e0ca0f2330ff54d11a9d9c0a6","path":"FDev.Main.Core.Asset.AssetStorageImpl"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Paths.h"
 #include "UObject/Object.h"
@@ -121,6 +121,7 @@ class FDEV_API UFDevMasterStorageImpl : public UFDevIMasterStorage {
 	 * @param path アセットパス
 	 * @return マスター
 	 * @throw NotFound 存在しないアセットを指定
+	 * @note @see tests.helper.mock.storage.MockMasterStorage
 	 */
 	TSharedPtr<FDevJsonEntry, ESPMode::NotThreadSafe> load_origin(const FString& path) {
 		FString filepath = FDevAssetPaths::to_master_filepath(path);
@@ -132,6 +133,7 @@ class FDEV_API UFDevMasterStorageImpl : public UFDevIMasterStorage {
 	 * @param path アセットパス
 	 * @return マスター
 	 * @throw NotFound 存在しないアセットを指定
+	 * @note @see tests.helper.mock.storage.MockMasterStorage
 	 */
 	TSharedPtr<FDevJsonEntry, ESPMode::NotThreadSafe> load_internal(const FString& path) {
 		auto [origin_path, internal_path] = this->break_internal_path(path);

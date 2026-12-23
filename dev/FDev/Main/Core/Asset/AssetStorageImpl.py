@@ -136,6 +136,8 @@ class MasterStorageImpl(IMasterStorage):
 			マスター
 		Raises:
 			NotFound: 存在しないアセットを指定
+		Note:
+			@see tests.helper.mock.storage.MockMasterStorage
 		"""
 		filepath = AssetPaths.to_master_filepath(path)
 		return Json.parse(Files.load(filepath))
@@ -149,6 +151,8 @@ class MasterStorageImpl(IMasterStorage):
 			マスター
 		Raises:
 			NotFound: 存在しないアセットを指定
+		Note:
+			@see tests.helper.mock.storage.MockMasterStorage
 		"""
 		origin_path, internal_path = self.break_internal_path(path)
 		origin = self.load(origin_path)

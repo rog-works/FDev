@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"e9e69382f8ce08ec8cbbda932bfdb183","path":"FDev.Editor.Asset.AssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"b9cf97173e3395d11acabc6e6bb009c0","path":"FDev.Editor.Asset.AssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "UObject/Object.h"
@@ -7,10 +7,12 @@
 #include "FDev/Main/Core/Asset/AssetPaths.h"
 #include "FDev/Main/Core/Asset/Assets.h"
 #include "FDev/Main/Core/Lang/Convertion.h"
+#include "FDev/Main/Core/Lang/DI/Locator.h"
 #include "FDev/Main/Core/Core.h"
 #include "AssetMaker.generated.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
+// #include "tranp/app/lang/annotation.h"
 // #include "compatible/lang/error.h"
 /**
  * アセット生成モジュール(基底)
@@ -28,6 +30,7 @@ class FDEVEDITOR_API UFDevAssetMaker : public UObject {
 	/**
 	 * 依存を注入
 	 */
+	UFUNCTION()
 	void injection(UFDevAssets* assets) {
 		this->p__assets = assets;
 	}
