@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"c1735babb39940320494d32bed8de293","path":"script.mfs.func.preview.mfs_preview"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.26","module":{"hash":"c1735babb39940320494d32bed8de293","path":"script.mfs.func.preview.mfs_preview"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends: []
 func/preview/preview_vector:
   name: preview_vector

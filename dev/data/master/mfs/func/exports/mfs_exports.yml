@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"783a349cc07193fccb7ad553cf72e3ae","path":"script.mfs.func.exports.mfs_exports"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.26","module":{"hash":"783a349cc07193fccb7ad553cf72e3ae","path":"script.mfs.func.exports.mfs_exports"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends: []
 func/exports/exports_00:
   desc: 公開パラメーター(レイヤー用)

@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"e942377902b711c057d47024ed61bf7a","path":"script.mfs.func.math.mfs_math"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.26","module":{"hash":"e942377902b711c057d47024ed61bf7a","path":"script.mfs.func.math.mfs_math"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends:
   - func.preview.mfs_preview
   - func.op.mfs_op

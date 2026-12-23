@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"329163eb8c186dc86423c6f908cf3f49","path":"script.mfs.func.pixel.mfs_pixel"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.26","module":{"hash":"329163eb8c186dc86423c6f908cf3f49","path":"script.mfs.func.pixel.mfs_pixel"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends:
   - func.preview.mfs_preview
 func/pixel/pixel_antialias:

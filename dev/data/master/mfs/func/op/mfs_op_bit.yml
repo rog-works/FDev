@@ -1,4 +1,4 @@
-# @tranp.meta: {"version":"0.9.25","module":{"hash":"a8029cc1ad3a2bb3202a07216b58a6ef","path":"script.mfs.func.op.mfs_op_bit"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+# @tranp.meta: {"version":"0.9.26","module":{"hash":"a8029cc1ad3a2bb3202a07216b58a6ef","path":"script.mfs.func.op.mfs_op_bit"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 depends:
   - func.op.mfs_op
 func/op/op_bit4_on:
