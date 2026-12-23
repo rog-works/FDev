@@ -7,5 +7,7 @@ class FDevConst:
 
 	Attributes:
 		FDevRoot: FDevのルートモジュールパス
+		FDevMain: FDevのメインモジュールパス
 	"""
 	FDevRoot: ClassVar = 'FDev'
+	FDevMain: ClassVar = 'FDev.Main'
