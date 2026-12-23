@@ -10,7 +10,9 @@ from UE5.CoreUObject.Templates.Casts import Cast
 from UE5.CoreUObject.UObject.Object import ClassCastFlags, ClassFlags_, FindPackage, Package, PropertyFlags_, UClass, UFunction, UStruct, to_obj_trait
 from UE5.CoreUObject.UObject.UnrealType import FieldIterationFlags, FieldRange, Property
 
+from FDev.Main.Const.FDevConst import FDevConst
 from FDev.Main.Const.PackageConst import PackageConst
+from FDev.Main.Const.ProjectConst import ProjectConst
 from FDev.Main.Const.TypeConst import Classifications, Scalars
 from FDev.Main.Core.Lang.DSN.DSN import DSN
 
@@ -106,7 +108,7 @@ class TypeInspector:
 		"""Returns: 境界パッケージリスト"""
 		boundaries = [
 			DSN.joined(PackageConst.Script, App.GetProjectName(), delimiter='/'),
-			DSN.joined(PackageConst.Script, 'FDev', delimiter='/'),
+			DSN.joined(PackageConst.Script, FDevConst.FDevRoot, delimiter='/'),
 		]
 		return [FindPackage(None, package_path.encode()) for package_path in boundaries]
 
