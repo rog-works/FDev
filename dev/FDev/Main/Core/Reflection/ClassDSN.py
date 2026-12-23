@@ -241,7 +241,12 @@ class ClassDSN:
 		Returns:
 			クラスのアセットパス
 		"""
-		if asset_path.startswith(PackageConst.Script):
+		if asset_path.startswith(FDevConst.FDevScript):
+			if len(method_name) > 0:
+				return "Class '{asset}.{fdev}{type}:{method}'".format(asset=asset_path, fdev=FDevConst.FDevRoot, type=type_name, method=method_name)
+			else:
+				return "Class '{asset}.{fdev}{type}'".format(asset=asset_path, fdev=FDevConst.FDevRoot, type=type_name)
+		elif asset_path.startswith(PackageConst.Script):
 			if len(method_name) > 0:
 				return "Class '{asset}.{type}:{method}'".format(asset=asset_path, type=type_name, method=method_name)
 			else:
