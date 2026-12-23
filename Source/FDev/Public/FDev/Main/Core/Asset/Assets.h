@@ -1,13 +1,15 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"65771776c3f2d62d90fcf51f2113a30c","path":"FDev.Main.Core.Asset.Assets"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"6618879a45e5a0f64e276de6293947e5","path":"FDev.Main.Core.Asset.Assets"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/Object.h"
 #include "UObject/ObjectMacros.h"
 #include "FDev/Main/Core/Asset/AssetStorage.h"
 #include "FDev/Main/Core/Lang/Convertion.h"
+#include "FDev/Main/Core/Lang/DI/Locator.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"
 #include "Assets.generated.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
+// #include "tranp/app/lang/annotation.h"
 // #include "compatible/const/const_asset.h"
 /**
  * アセットマネージャー
@@ -26,6 +28,7 @@ class FDEV_API UFDevAssets : public UObject {
 	/**
 	 * 依存を注入
 	 */
+	UFUNCTION()
 	void injection(UFDevIAssetStorage* asset_storage, UFDevIMasterStorage* master_storage) {
 		this->p__asset_storage = asset_storage;
 		this->p__master_storage = master_storage;

@@ -1,11 +1,13 @@
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
+from tranp.app.lang.annotation import duck_typed
 from UE5.CoreUObject.UObject.Object import UObject
 from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, UFUNCTION
 
 from compatible.const.const_asset import AssetDomains
 from FDev.Main.Core.Asset.AssetStorage import IAssetStorage, IMasterStorage
 from FDev.Main.Core.Lang.Convertion import safe_addr
+from FDev.Main.Core.Lang.DI.Locator import InjectionProtocol
 from FDev.Main.Core.Lang.Json.Json import Json
 
 
@@ -23,6 +25,8 @@ class Assets(UObject):
 		self.__asset_storage = None
 		self.__master_storage = None
 
+	@duck_typed(InjectionProtocol.injection)
+	@UFUNCTION()
 	def injection(self, asset_storage: CP[IAssetStorage], master_storage: CP[IMasterStorage]) -> None:
 		"""依存を注入"""
 		self.__asset_storage = asset_storage
