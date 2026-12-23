@@ -147,6 +147,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	bool get_bool() {
 		if (this->scalar() != EFDevScalars::Boolean) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_bool"), *(*this).ToString()));
 		}
 		return (*(static_cast<bool*>(this->entity_at())));
@@ -158,6 +159,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	int get_byte() {
 		if (this->scalar() != EFDevScalars::Byte) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_byte"), *(*this).ToString()));
 		}
 		return (*(static_cast<uint8*>(this->entity_at())));
@@ -169,6 +171,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	int get_int() {
 		if (this->scalar() != EFDevScalars::Integer) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_int"), *(*this).ToString()));
 		}
 		return (*(static_cast<int*>(this->entity_at())));
@@ -180,6 +183,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	int64 get_int64() {
 		if (this->scalar() != EFDevScalars::Int64) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_int64"), *(*this).ToString()));
 		}
 		return (*(static_cast<int64*>(this->entity_at())));
@@ -191,6 +195,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	float get_float() {
 		if (this->scalar() != EFDevScalars::Float) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_float"), *(*this).ToString()));
 		}
 		return (*(static_cast<float*>(this->entity_at())));
@@ -202,6 +207,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	double get_double() {
 		if (this->scalar() != EFDevScalars::Double) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_double"), *(*this).ToString()));
 		}
 		return (*(static_cast<double*>(this->entity_at())));
@@ -213,6 +219,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	const FString& get_string() {
 		if (this->scalar() != EFDevScalars::String) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_string"), *(*this).ToString()));
 		}
 		return (*(static_cast<FString*>(this->entity_at())));
@@ -224,6 +231,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	const FName& get_name() {
 		if (this->scalar() != EFDevScalars::Name) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_name"), *(*this).ToString()));
 		}
 		return (*(static_cast<FName*>(this->entity_at())));
@@ -235,6 +243,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	const FText& get_text() {
 		if (this->scalar() != EFDevScalars::Text) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::get_text"), *(*this).ToString()));
 		}
 		return (*(static_cast<FText*>(this->entity_at())));
@@ -248,6 +257,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_bool(bool value) {
 		if (this->scalar() != EFDevScalars::Boolean) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_bool"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -259,6 +269,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_byte(uint8 value) {
 		if (this->scalar() != EFDevScalars::Byte) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_byte"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -270,6 +281,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_int(int value) {
 		if (this->scalar() != EFDevScalars::Integer) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_int"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -281,6 +293,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_int64(int64 value) {
 		if (this->scalar() != EFDevScalars::Int64) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_int64"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -292,6 +305,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_float(float value) {
 		if (this->scalar() != EFDevScalars::Float) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_float"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -303,6 +317,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_double(double value) {
 		if (this->scalar() != EFDevScalars::Double) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_double"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -314,6 +329,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_string(const FString& value) {
 		if (this->scalar() != EFDevScalars::String) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_string"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(const_cast<FString&>(value))));
@@ -325,6 +341,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_name(FName value) {
 		if (this->scalar() != EFDevScalars::Name) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_name"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));
@@ -336,6 +353,7 @@ class FDevReflectionScalar : public FDevReflection {
 	 */
 	void set_text(FText value) {
 		if (this->scalar() != EFDevScalars::Text) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionScalar::set_text"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe((&(value)));

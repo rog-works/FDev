@@ -62,6 +62,7 @@ class FDEV_API UFDevAssetStorageImpl : public UFDevIAssetStorage {
 		TSoftObjectPtr<UObject> resolver{FSoftObjectPath(ue_asset_path)};
 		UObject* asset = resolver.LoadSynchronous();
 		if (!asset) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotFound]: %s, %s"), TEXT("UFDevAssetStorageImpl::load_asset"), *ue_asset_path));
 		}
 		log_info(Logs::Flags::asset, "[#asset] [UFDevAssetStorageImpl::load_asset]: %s", *FString::Printf(TEXT("path: %s, dsn: %s"), *path, *asset->GetPathName()));

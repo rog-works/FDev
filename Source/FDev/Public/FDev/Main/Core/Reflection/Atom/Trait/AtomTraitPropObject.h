@@ -124,6 +124,7 @@ class FDevAtomTraitPropObject : public FDevAtomTraitPropBase {
 	const FDevAtom& method_of(const FDevAtom& atom, const FString& method_name) override {
 		UFunction* ufunc = this->p__uclass(atom)->FindFunctionByName(FName(method_name));
 		if (!ufunc) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::OutOfBounds]: %s, %s, %s"), TEXT("FDevAtomTraitPropObject::method_of"), *(atom).ToString(), *method_name));
 		}
 		return FDevAtoms::from_type(ufunc);

@@ -58,6 +58,7 @@ class FDevAtomTraitFactory : public FDevIAtomTraitFactory {
 		} else if (atom_type == FDevAtomTypes::Scalar) {
 			return MakeShared<FDevAtomTraitScalar, ESPMode::NotThreadSafe>();
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %d"), TEXT("FDevAtomTraitFactory::create"), atom_type));
 	}
 };

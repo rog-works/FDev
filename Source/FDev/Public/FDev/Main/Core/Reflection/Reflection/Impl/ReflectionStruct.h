@@ -56,6 +56,7 @@ class FDevReflectionStruct : public FDevReflection {
 			this->p__concrete_atom = (&(const_cast<FDevAtom&>(FDevAtoms::from_json((*(static_cast<FFDevJson*>(this->entity_at())))))));
 			// XXX 公称型が構造体のため、Array/Object型以外は不許可
 			if (this->p__concrete_atom->classification() != EFDevClassifications::Struct) {
+				FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 				throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %s"), TEXT("FDevReflectionStruct::p_concrete_atom()"), *(this->p_concrete_atom()).ToString(), *(*this->p__concrete_atom).ToString()));
 			}
 			return (*(this->p__concrete_atom));
@@ -154,6 +155,7 @@ class FDevReflectionStruct : public FDevReflection {
 	 */
 	void assign_json(FFDevJson json) {
 		if (!this->is_a(FDevAtoms::from_type(FFDevJson::StaticStruct()))) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s"), TEXT("FDevReflectionStruct::assign_json"), *(json).ToString()));
 		}
 		this->p_assign_unsafe((&(json)));

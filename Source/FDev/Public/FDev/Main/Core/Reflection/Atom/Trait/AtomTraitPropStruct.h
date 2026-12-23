@@ -70,6 +70,7 @@ class FDevAtomTraitPropStruct : public FDevAtomTraitPropBase {
 			return this->p__utype(atom) == FFDevJson::StaticStruct();
 		}
 		// XXX その他は存在しない
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), *(atom).ToString(), *(other).ToString()));
 	}
 	// endregion

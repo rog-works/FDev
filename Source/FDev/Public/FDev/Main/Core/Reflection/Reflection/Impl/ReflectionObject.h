@@ -164,6 +164,7 @@ class FDevReflectionObject : public FDevReflection {
 		if (!this->is_root() && json.has_key("__class__")) {
 			UClass* uclass = FDevClassDSN::from_dsn(json["__class__"].as_string()).resolve_class();
 			if (!FDevAtoms::from_type(uclass).is_a(this->atom())) {
+				FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 				throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %s"), TEXT("FDevReflectionObject::from_json"), *(*this).ToString(), *uclass->GetName()));
 			}
 			UObject* new_entity = NewObject<UObject>(this->p_outer_of_root(), uclass);

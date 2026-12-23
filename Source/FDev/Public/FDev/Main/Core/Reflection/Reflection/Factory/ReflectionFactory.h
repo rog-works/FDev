@@ -63,6 +63,7 @@ class FDevReflectionFactory : public FDevIReflectionFactory {
 	 */
 	TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe> from_json(FFDevJson json) override {
 		if (json.is_scalar()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s"), *(json).ToString()));
 		}
 		const FDevAtom& atom = FDevAtoms::from_json(json);
@@ -80,6 +81,7 @@ class FDevReflectionFactory : public FDevIReflectionFactory {
 	TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe> from_json_entity(TSharedPtr<FDevJsonEntry, ESPMode::NotThreadSafe> entity) override {
 		FFDevJson json{(entity).Get()};
 		if (json.is_scalar()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s"), *(json).ToString()));
 		}
 		const FDevAtom& atom = FDevAtoms::from_json(json);
@@ -122,6 +124,7 @@ class FDevReflectionFactory : public FDevIReflectionFactory {
 	 */
 	UObject* restore(FFDevJson json, UObject* outer = nullptr) override {
 		if (!json.has_key("__class__")) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::InvalidArguments]: %s, %s"), TEXT("FDevReflectionFactory::restore"), *(json).ToString()));
 		}
 		UObject* outer_ = outer ? outer : GetTransientPackage();
@@ -240,6 +243,7 @@ class FDevReflectionFactory : public FDevIReflectionFactory {
 		} else if (classification == EFDevClassifications::TypeVar) {
 			return MakeShared<FDevReflectionTypeVar, ESPMode::NotThreadSafe>();
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %d"), TEXT("FDevReflectionFactory::p__new"), classification));
 	}
 };

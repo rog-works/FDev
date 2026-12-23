@@ -102,11 +102,13 @@ class FDEV_API UFDevDI : public UFDevLocator {
 	 */
 	UObject* resolve(UClass* symbol) override {
 		if (!this->can_resolve(symbol)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::OutOfBounds]: %s, %s"), TEXT("UFDevDI::resolve"), *symbol->GetName()));
 		}
 		if ((!this->p__instances.Contains(symbol))) {
 			UObject* instance = this->p__resolve_internal(this->p__injectors[symbol]);
 			if (!instance->IsA(symbol)) {
+				FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 				throw CoreError(FString::Printf(TEXT("[Errors::IllegalSchema]: %s, %s, %s"), TEXT("UFDevDI::resolve"), *symbol->GetName(), *instance->GetPathName()));
 			}
 			this->p__instances.Add(symbol, instance);
@@ -196,6 +198,7 @@ class FDEV_API UFDevDI : public UFDevLocator {
 	 */
 	void invoke(UObject* instance, const FString& method_name) override {
 		if (Cast<UStruct>(instance)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::InvalidArguments]: %s, %s, %s"), TEXT("UFDevDI::invoke"), *instance->GetPathName(), *method_name));
 		}
 		this->p__ready_inject_args(FDevAtoms::from_type(instance->GetClass()).method_of(method_name));
@@ -224,8 +227,10 @@ class FDEV_API UFDevDI : public UFDevLocator {
 	UFUNCTION()
 	void bind(UClass* symbol, UObject* injector) {
 		if (this->can_resolve(symbol)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Conflict]: %s, %s"), TEXT("UFDevDI::bind"), *symbol->GetName()));
 		} else if (!(Cast<UClass>(injector) || Cast<UFunction>(injector) || !Cast<UStruct>(injector))) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::InvalidArguments]: %s, %s, %s"), TEXT("UFDevDI::bind"), *symbol->GetName(), *injector->GetPathName()));
 		}
 		this->p__injectors.Add(symbol, injector);

@@ -109,6 +109,7 @@ class FDevAtomTraitTypeFunction : public FDevAtomTrait {
 				return under;
 			}
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevAtomTraitTypeFunction::under_of"), *(atom).ToString(), *name));
 	}
 	// endregion

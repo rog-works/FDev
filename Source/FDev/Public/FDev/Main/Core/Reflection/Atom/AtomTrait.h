@@ -67,6 +67,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.class_dsn
 	 */
 	virtual FString class_dsn(const FDevAtom& atom) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::class_dsn"), *(atom).ToString()));
 	}
 	public:
@@ -75,6 +76,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.is_a
 	 */
 	virtual bool is_a(const FDevAtom& atom, const FDevAtom& base) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::is_a"), *(atom).ToString()));
 	}
 	// endregion
@@ -85,6 +87,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.length
 	 */
 	virtual int length(const FDevAtom& atom, FFDevJson* context) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::length"), *(atom).ToString()));
 	}
 	public:
@@ -93,6 +96,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.has_key
 	 */
 	virtual bool has_key(const FDevAtom& atom, FFDevJson* context, const FString& key) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::has_key"), *(atom).ToString()));
 	}
 	public:
@@ -101,6 +105,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.key_at
 	 */
 	virtual FString key_at(const FDevAtom& atom, FFDevJson* context, int index) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::key_at"), *(atom).ToString()));
 	}
 	public:
@@ -109,6 +114,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.under_at
 	 */
 	virtual const FDevAtom& under_at(const FDevAtom& atom, FFDevJson* context, int index) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::under_at"), *(atom).ToString()));
 	}
 	public:
@@ -117,6 +123,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.under_of
 	 */
 	virtual const FDevAtom& under_of(const FDevAtom& atom, FFDevJson* context, const FString& name) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::under_of"), *(atom).ToString()));
 	}
 	// endregion
@@ -127,6 +134,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.has_method
 	 */
 	virtual bool has_method(const FDevAtom& atom, const FString& method_name) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::has_method"), *(atom).ToString()));
 	}
 	public:
@@ -135,6 +143,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.method_of
 	 */
 	virtual const FDevAtom& method_of(const FDevAtom& atom, const FString& method_name) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::method_of"), *(atom).ToString()));
 	}
 	// endregion
@@ -145,6 +154,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.attr_at
 	 */
 	virtual void* attr_at(const FDevAtom& atom, FFDevJson* context, void* object_at, bool traversable = true) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::attr_at"), *(atom).ToString()));
 	}
 	public:
@@ -153,6 +163,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_to_attr
 	 */
 	virtual void apply_to_attr(const FDevAtom& atom, FFDevJson* context, void* object_at, void* value_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::apply_to_attr"), *(atom).ToString()));
 	}
 	// endregion
@@ -163,6 +174,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_entity
 	 */
 	virtual void apply_entity(const FDevAtom& atom, void* object_at, void* value_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::apply_entity"), *(atom).ToString()));
 	}
 	// endregion
@@ -173,6 +185,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.element_at
 	 */
 	virtual void* element_at(const FDevAtom& atom, void* collection_at, int index, bool traversable = true) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::element_at"), *(atom).ToString()));
 	}
 	public:
@@ -181,6 +194,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.map_key_at
 	 */
 	virtual void* map_key_at(const FDevAtom& atom, void* collection_at, int index) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::map_key_at"), *(atom).ToString()));
 	}
 	public:
@@ -189,6 +203,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.apply_to_element
 	 */
 	virtual void apply_to_element(const FDevAtom& atom, void* collection_at, int index, void* value_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::apply_to_element"), *(atom).ToString()));
 	}
 	// endregion
@@ -199,6 +214,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.count_of_elements
 	 */
 	virtual int count_of_elements(const FDevAtom& atom, void* collection_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::count_of_elements"), *(atom).ToString()));
 	}
 	public:
@@ -207,6 +223,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.add_element
 	 */
 	virtual int add_element(const FDevAtom& atom, void* collection_at, const FString& add_explain) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::add_element"), *(atom).ToString()));
 	}
 	// @deprecated
@@ -221,6 +238,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.clear_elements
 	 */
 	virtual void clear_elements(const FDevAtom& atom, void* collection_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::clear_elements"), *(atom).ToString()));
 	}
 	// endregion
@@ -231,6 +249,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.invoke
 	 */
 	virtual void invoke(const FDevAtom& atom, UObject* receiver, void* calls_at) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::invoke"), *(atom).ToString()));
 	}
 	public:
@@ -239,6 +258,7 @@ class FDevAtomTrait : public FDevIAtomTrait<FDevAtom> {
 	 * @note @see FDev.Main.Core.Reflection.Atom.Atom.Atom.result
 	 */
 	virtual const FDevAtom& result(const FDevAtom& atom) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTrait::invoke"), *(atom).ToString()));
 	}
 	// endregion
@@ -267,6 +287,7 @@ class FDEV_API UFDevIAtomModuleFactory : public UObject {
 	 * @return 型情報トレイトファクトリー
 	 */
 	virtual TSharedPtr<FDevIAtomTraitFactory, ESPMode::NotThreadSafe> factory() {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 };

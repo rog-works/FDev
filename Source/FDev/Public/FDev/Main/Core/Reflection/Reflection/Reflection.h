@@ -73,6 +73,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	UObject* p_outer_of_root() {
 		if (this->p__contexts[0].value.GetIndex() != 3) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::p_outer_of_root()"), *(*this).ToString()));
 		}
 		return FDevsafe_obj(this->p__contexts[0].value.Get<FDevReflectionContext::Root>().obj);
@@ -375,6 +376,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return 配下要素の数
 	 */
 	virtual int length() override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::length()"), *(*this).ToString()));
 	}
 	public:
@@ -384,6 +386,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return True = 存在
 	 */
 	virtual bool has_key(const FString& name) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::has_key"), *(*this).ToString()));
 	}
 	public:
@@ -393,6 +396,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return シンボル名
 	 */
 	virtual FString key_at(int index) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::key_at"), *(*this).ToString()));
 	}
 	public:
@@ -402,6 +406,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return リフレクション
 	 */
 	virtual TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe> under_of(const FString& name) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::under_of"), *(*this).ToString()));
 	}
 	public:
@@ -411,6 +416,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return リフレクション
 	 */
 	virtual TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe> under_at(int index) override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::under_at"), *(*this).ToString()));
 	}
 	public:
@@ -420,6 +426,7 @@ class FDevReflection : public FDevIReflection {
 	 * @return リフレクションリスト
 	 */
 	virtual TArray<TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe>> unders() override {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::unders"), *(*this).ToString()));
 	}
 	public:
@@ -431,6 +438,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	TSharedPtr<FDevIReflection, ESPMode::NotThreadSafe> fetch(const FString& path) override {
 		if (path.Len() == 0) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::InvalidArguments]: %s, %s, %s"), TEXT("FDevReflection::fetch"), *(*this).ToString(), *path));
 		}
 		TArray<FString> elems = FDevDSN::elements(path);
@@ -516,6 +524,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	UObject* unsafe_gc_internal() override {
 		if (this->classification() == EFDevClassifications::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::unsafe_gc_internal"), *(*this).ToString()));
 		}
 		if (this->classification() == EFDevClassifications::Object) {
@@ -540,8 +549,10 @@ class FDevReflection : public FDevIReflection {
 	 */
 	void assign(FDevIReflection* value) override {
 		if (!this->p__pass_restriction(FDevReflection::Restrictions::Assign)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %s"), TEXT("FDevReflection::assign"), *(*this).ToString(), *(*value).ToString()));
 		} else if (!this->operation().assignable(value)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %s"), TEXT("FDevReflection::assign"), *(*this).ToString(), *(*value).ToString()));
 		}
 		if (this->classification() == EFDevClassifications::Scalar) {
@@ -559,6 +570,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	void assign_object(UObject* obj) override {
 		if (this->classification() != EFDevClassifications::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflection::assign_object"), *(*this).ToString()));
 		}
 		this->p_assign_unsafe(obj);
@@ -581,6 +593,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	void p_assign_unsafe(void* value_at) {
 		if (!this->p__assign_ok()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("this->p_assign_unsafe"), *(*this).ToString()));
 		}
 		int context_type = this->p_self_context()->value.GetIndex();
@@ -646,6 +659,7 @@ class FDevReflection : public FDevIReflection {
 	 */
 	virtual int to_crc() override {
 		if (!this->p__pass_restriction(FDevReflection::Restrictions::ToCrc)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), TEXT("FDevReflection::to_crc"), *(*this).ToString()));
 		}
 		FDevCRCHash writer{};
@@ -673,6 +687,7 @@ class FDevReflection : public FDevIReflection {
 	FDevReflectionOperationAdaptor<FDevIReflection> operation() override {
 		FDevReflection::p__resolve_modules();
 		if (!FDevReflection::p__Operation) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), TEXT("FDevReflection::operation()"), *(*this).ToString()));
 		}
 		return FDevReflectionOperationAdaptor<FDevIReflection>((this), (FDevReflection::p__Operation).Get());
@@ -685,6 +700,7 @@ class FDevReflection : public FDevIReflection {
 	static FDevIReflectionFactory* factory() {
 		FDevReflection::p__resolve_modules();
 		if (!FDevReflection::p__Factory) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s"), TEXT("FDevReflection::factory")));
 		}
 		return (FDevReflection::p__Factory).Get();

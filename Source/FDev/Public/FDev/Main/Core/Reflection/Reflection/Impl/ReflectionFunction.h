@@ -93,6 +93,7 @@ class FDevReflectionFunction : public FDevReflection {
 				return this->p__args[index];
 			}
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevReflectionFunction::under_of"), *(*this).ToString(), *name));
 	}
 	public:

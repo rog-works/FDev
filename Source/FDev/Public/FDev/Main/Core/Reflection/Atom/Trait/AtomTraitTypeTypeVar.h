@@ -92,6 +92,7 @@ class FDevAtomTraitTypeTypeVar : public FDevAtomTrait {
 	/** method_of */
 	const FDevAtom& method_of(const FDevAtom& atom, const FString& method_name) override {
 		if (!this->has_method(atom, method_name)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::OutOfBounds]: %s, %s, %s"), TEXT("FDevAtomTraitTypeTypeVar::method_of"), *(atom).ToString(), *method_name));
 		}
 		return FDevAtoms::from_type(this->p__ufuncs[method_name]);

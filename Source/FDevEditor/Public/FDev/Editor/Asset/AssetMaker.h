@@ -141,6 +141,7 @@ class FDEVEDITOR_API UFDevAssetMaker : public UObject {
 	 * @return アセット
 	 */
 	virtual UObject* resolve_asset(const FString& asset_path) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -190,6 +191,7 @@ class FDEVEDITOR_API UFDevAssetMaker : public UObject {
 	 * @return アセット
 	 */
 	virtual UObject* new_asset_impl(UPackage* package, const FString& asset_path) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -209,6 +211,7 @@ class FDEVEDITOR_API UFDevAssetMaker : public UObject {
 	 * @param asset アセット
 	 */
 	virtual void build_asset_impl(UObject* asset) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -223,6 +226,7 @@ class FDEVEDITOR_API UFDevAssetMaker : public UObject {
 		FSavePackageArgs save_args{};
 		save_args.TopLevelFlags = EObjectFlags::RF_Public | EObjectFlags::RF_Standalone;
 		if (!package->SavePackage(package, asset, (*filepath), save_args)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Fatal]: %s, %s, %s"), TEXT("UFDevAssetMaker::save_asset"), *asset->GetPathName(), *filepath));
 		}
 	}

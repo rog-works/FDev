@@ -344,6 +344,7 @@ class FDevMFBuilder {
 		if (name == "TwoSided") {
 			static_cast<UMaterial*>(this->p__owner)->TwoSided = true;
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s"), *name));
 		}
 	}

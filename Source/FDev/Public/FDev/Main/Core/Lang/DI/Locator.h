@@ -23,6 +23,7 @@ class FDEV_API UFDevLocator : public UObject {
 	 */
 	UFUNCTION()
 	virtual UClass* find_symbol(const FString& symbol_name) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -33,6 +34,7 @@ class FDEV_API UFDevLocator : public UObject {
 	 */
 	UFUNCTION()
 	virtual bool can_resolve(UClass* symbol) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -44,6 +46,7 @@ class FDEV_API UFDevLocator : public UObject {
 	 */
 	UFUNCTION()
 	virtual UObject* resolve(UClass* symbol) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -76,6 +79,7 @@ class FDEV_API UFDevLocator : public UObject {
 	 */
 	UFUNCTION()
 	virtual void invoke(UObject* instance, const FString& method_name) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -87,6 +91,7 @@ class FDEV_API UFDevLocator : public UObject {
 	 */
 	UFUNCTION()
 	virtual UObject* factory(UClass* uclass) {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:

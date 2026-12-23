@@ -54,6 +54,7 @@ class FDevReflectionTypeVar : public FDevReflection {
 	 */
 	TSharedPtr<FDevReflectionFunction, ESPMode::NotThreadSafe> invocation(const FString& name) {
 		if (!this->is_root()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %s"), TEXT("FDevReflectionTypeVar::invocation"), *(*this).ToString(), *name));
 		}
 		return StaticCastSharedPtr<FDevReflectionFunction>(FDevReflection::factory()->new_static_method(this->atom().method_of(name)));

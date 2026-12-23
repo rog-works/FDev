@@ -145,6 +145,7 @@ class FDEV_API UFDevIReflectionModuleFactory : public UObject {
 	 * @return リフレクションファクトリー
 	 */
 	virtual TSharedPtr<FDevIReflectionFactory, ESPMode::NotThreadSafe> factory() {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 	public:
@@ -153,6 +154,7 @@ class FDEV_API UFDevIReflectionModuleFactory : public UObject {
 	 * @return 演算モジュール(リフレクション)
 	 */
 	virtual TSharedPtr<FDevIReflectionOperation<FDevIReflection>, ESPMode::NotThreadSafe> operation() {
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(TEXT("[Errors::MustBeImplemented]:"));
 	}
 };

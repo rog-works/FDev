@@ -97,6 +97,7 @@ class FDevEntityScalar {
 		} else if (json.is_string()) {
 			return FDevEntityScalar::make<FString>(json.as_string());
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::IllegalSchema]: %s, %s"), TEXT("FDevEntityScalar::from_json"), *(json).ToString()));
 	}
 	public:
@@ -131,6 +132,7 @@ class FDevEntityScalar {
 		} else if (index == 4) {
 			return (&(this->value.Get<FString>()));
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevEntityScalar::entity_at()"), *(*this).ToString()));
 	}
 };

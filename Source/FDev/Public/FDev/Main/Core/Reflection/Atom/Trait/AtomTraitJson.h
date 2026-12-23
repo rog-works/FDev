@@ -68,6 +68,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 		// 対JSON
 		// XXX Array/Objectは比較コストが高い割に、大抵一致しないため比較しない
 		// XXX assign/is_sameどちらの場合でも不許可とする
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %s"), TEXT("FDevAtomTraitJson::is_same_strict"), *(atom).ToString(), *(other).ToString()));
 	}
 	// endregion
@@ -76,6 +77,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** class_dsn */
 	FString class_dsn(const FDevAtom& atom) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::class_dsn"), *(atom).ToString()));
 		}
 		return FDevClassDSN::from_type(FFDevJson::StaticStruct()).dsn;
@@ -84,6 +86,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** is_a */
 	bool is_a(const FDevAtom& atom, const FDevAtom& base) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::class_dsn"), *(atom).ToString()));
 		}
 		// XXX baseはTypeStruct以外ほぼあり得ないので限定的に判定
@@ -96,6 +99,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** length */
 	int length(const FDevAtom& atom, FFDevJson* context) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::length"), *(atom).ToString()));
 		}
 		return context->length();
@@ -104,6 +108,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** key_at */
 	FString key_at(const FDevAtom& atom, FFDevJson* context, int index) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::key_at"), *(atom).ToString()));
 		}
 		return context->key_at(index);
@@ -112,6 +117,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** has_key */
 	bool has_key(const FDevAtom& atom, FFDevJson* context, const FString& key) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::has_key"), *(atom).ToString()));
 		}
 		return context->has_key(key);
@@ -120,6 +126,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** under_at */
 	const FDevAtom& under_at(const FDevAtom& atom, FFDevJson* context, int index) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::under_at"), *(atom).ToString()));
 		}
 		return FDevAtoms::from_json(context->at(index));
@@ -128,6 +135,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 	/** under_of */
 	const FDevAtom& under_of(const FDevAtom& atom, FFDevJson* context, const FString& name) override {
 		if (atom.origin_json_type() != FDevJsonEntryTypes::Array && atom.origin_json_type() != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::under_of"), *(atom).ToString()));
 		}
 		return FDevAtoms::from_json(context->by(name));
@@ -153,6 +161,7 @@ class FDevAtomTraitJson : public FDevAtomTrait {
 		} else {
 			// FIXME value_atの型が特定出来ない以上、Jsonと断定することも出来ず、結果何も出来ない
 			// FIXME 対応するにはvoid*をラップした型安全なアドレス型を実装するより他ない
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevAtomTraitJson::apply_to_attr"), *(atom).ToString()));
 		}
 	}

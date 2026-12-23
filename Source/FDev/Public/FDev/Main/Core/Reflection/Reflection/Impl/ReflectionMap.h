@@ -87,6 +87,7 @@ class FDevReflectionMap : public FDevReflection {
 				return this->under_at(i);
 			}
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevReflectionMap::under_of"), *(*this).ToString(), *name));
 	}
 	public:
@@ -167,6 +168,7 @@ class FDevReflectionMap : public FDevReflection {
 	 */
 	TSharedPtr<FDevJsonEntry, ESPMode::NotThreadSafe> to_json() override {
 		if (this->atom().under_at(FDevAtom::Contexts::Unders, FDevAtom::Keys::KeyAt).scalar() != EFDevScalars::String) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionMap::to_json"), *(*this).ToString()));
 		}
 		TSharedPtr<FDevJsonEntry, ESPMode::NotThreadSafe> dump = FFDevJson::new_object();
@@ -186,6 +188,7 @@ class FDevReflectionMap : public FDevReflection {
 	 */
 	void from_json(FFDevJson json) override {
 		if (this->atom().under_at(FDevAtom::Contexts::Unders, FDevAtom::Keys::KeyAt).scalar() != EFDevScalars::String) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FDevReflectionMap::from_json"), *(*this).ToString()));
 		}
 		this->atom().clear_elements(this->entity_at());

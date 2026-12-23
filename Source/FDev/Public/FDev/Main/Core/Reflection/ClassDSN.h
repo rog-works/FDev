@@ -114,6 +114,7 @@ class FDevClassDSN {
 			TSoftObjectPtr<UStruct> resolver{FSoftObjectPath(FDevClassDSN::build_ue_class_path(asset_path, type_name, method_name))};
 			UStruct* utype = resolver.LoadSynchronous();
 			if (!utype) {
+				FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 				throw CoreError(FString::Printf(TEXT("[Errors::NotFound]: %s, %s"), TEXT("FDevClassDSN::resolve_type"), *(*this).ToString()));
 			}
 			FDevClassDSN::p__HashToUTypes.Add(this->p__hash, utype);

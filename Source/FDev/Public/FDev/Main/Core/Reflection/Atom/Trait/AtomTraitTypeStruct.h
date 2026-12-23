@@ -64,6 +64,7 @@ class FDevAtomTraitTypeStruct : public FDevAtomTrait {
 			return this->p__utype(atom) == FFDevJson::StaticStruct();
 		}
 		// XXX その他は存在しない
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), *(atom).ToString(), *(other).ToString()));
 	}
 	// endregion
@@ -119,6 +120,7 @@ class FDevAtomTraitTypeStruct : public FDevAtomTrait {
 				return under;
 			}
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevAtomTraitTypeStruct::under_of"), *(atom).ToString(), *name));
 	}
 	// endregion

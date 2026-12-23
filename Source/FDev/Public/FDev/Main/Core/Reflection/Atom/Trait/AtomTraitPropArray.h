@@ -71,6 +71,7 @@ class FDevAtomTraitPropArray : public FDevAtomTraitPropBase {
 	/** key_at */
 	FString key_at(const FDevAtom& atom, FFDevJson* context, int index) override {
 		if (index != FDevAtom::Keys::ValueAt) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), TEXT("FDevAtomTraitPropArray::key_at"), *(atom).ToString()));
 		}
 		return FDevAtom::Keys::Value;
@@ -79,6 +80,7 @@ class FDevAtomTraitPropArray : public FDevAtomTraitPropBase {
 	/** under_at */
 	const FDevAtom& under_at(const FDevAtom& atom, FFDevJson* context, int index) override {
 		if (index != FDevAtom::Keys::ValueAt) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), TEXT("FDevAtomTraitPropArray::under_at"), *(atom).ToString()));
 		}
 		return FDevAtoms::for_under_prop(CastFieldChecked<FArrayProperty>(atom.origin_prop())->Inner);
@@ -87,6 +89,7 @@ class FDevAtomTraitPropArray : public FDevAtomTraitPropBase {
 	/** under_of */
 	const FDevAtom& under_of(const FDevAtom& atom, FFDevJson* context, const FString& name) override {
 		if (name != FDevAtom::Keys::Value) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s"), TEXT("FDevAtomTraitPropArray::under_of"), *(atom).ToString()));
 		}
 		return FDevAtoms::for_under_prop(CastFieldChecked<FArrayProperty>(atom.origin_prop())->Inner);

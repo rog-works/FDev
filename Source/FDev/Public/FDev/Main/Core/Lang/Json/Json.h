@@ -252,6 +252,7 @@ struct FDEV_API FFDevJson {
 	 */
 	int length() const {
 		if (!this->iterable()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::length()"), *(*this).ToString()));
 		}
 		return this->cursor->length();
@@ -264,6 +265,7 @@ struct FDEV_API FFDevJson {
 	 */
 	const TArray<FString>& keys() const {
 		if (this->cursor->entry_type != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::keys()"), *(*this).ToString()));
 		}
 		return this->cursor->keys;
@@ -276,6 +278,7 @@ struct FDEV_API FFDevJson {
 	 */
 	TArray<FFDevJson> entries() {
 		if (!this->iterable()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::entries()"), *(*this).ToString()));
 		}
 		return [&]() -> TArray<FFDevJson> {
@@ -317,6 +320,7 @@ struct FDEV_API FFDevJson {
 		} else if (this->cursor->entry_type == FDevJsonEntryTypes::Object) {
 			return this->cursor->keys.Contains(key);
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::has_key"), *(*this).ToString()));
 		}
 	}
@@ -334,6 +338,7 @@ struct FDEV_API FFDevJson {
 		} else if (this->cursor->entry_type == FDevJsonEntryTypes::Object) {
 			return this->cursor->keys[index];
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::key_at"), *(*this).ToString()));
 		}
 	}
@@ -347,6 +352,7 @@ struct FDEV_API FFDevJson {
 	 */
 	FFDevJson at(int index) const {
 		if (!this->iterable()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::at"), *(*this).ToString()));
 		}
 		return FFDevJson((this->cursor->entries[index]).Get());
@@ -366,6 +372,7 @@ struct FDEV_API FFDevJson {
 			int index = this->cursor->keys.Find(key);
 			return FFDevJson((this->cursor->entries[index]).Get());
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::by"), *(*this).ToString()));
 		}
 	}
@@ -420,6 +427,7 @@ struct FDEV_API FFDevJson {
 	 */
 	bool as_bool() {
 		if (this->cursor->entry_type != FDevJsonEntryTypes::Boolean) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::as_bool()"), *(*this).ToString()));
 		}
 		return this->cursor->as_bool;
@@ -432,6 +440,7 @@ struct FDEV_API FFDevJson {
 	 */
 	int as_int() {
 		if (this->cursor->entry_type != FDevJsonEntryTypes::Integer) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::as_int()"), *(*this).ToString()));
 		}
 		return this->cursor->as_int;
@@ -444,6 +453,7 @@ struct FDEV_API FFDevJson {
 	 */
 	float as_float() {
 		if (this->cursor->entry_type != FDevJsonEntryTypes::Float) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::as_float()"), *(*this).ToString()));
 		}
 		return this->cursor->as_float;
@@ -456,6 +466,7 @@ struct FDEV_API FFDevJson {
 	 */
 	const FString& as_string() {
 		if (this->cursor->entry_type != FDevJsonEntryTypes::String) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::as_string()"), *(*this).ToString()));
 		}
 		return this->cursor->as_string;
@@ -471,6 +482,7 @@ struct FDEV_API FFDevJson {
 	template<typename T_Value>
 	void set_value(const T_Value& value) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::set_value"), *(*this).ToString()));
 		}
 		if constexpr (std::is_same_v<T_Value, bool>) {
@@ -501,10 +513,13 @@ struct FDEV_API FFDevJson {
 	template<typename T_Value>
 	void apply_at(int index, const T_Value& value) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::apply_at"), *(*this).ToString()));
 		} else if (this->cursor->entry_type != FDevJsonEntryTypes::Array) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::apply_at"), *(*this).ToString()));
 		} else if (!(index >= 0 && index <= this->length() + 1)) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::InvalidArguments]: %s, %s, %d"), TEXT("FFDevJson::apply_at"), *(*this).ToString(), index));
 		}
 		if (index < this->length()) {
@@ -540,8 +555,10 @@ struct FDEV_API FFDevJson {
 	template<typename T_Value>
 	void apply_of(const FString& key, const T_Value& value) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::apply_of"), *(*this).ToString()));
 		} else if (this->cursor->entry_type != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::apply_of"), *(*this).ToString()));
 		}
 		if (this->has_key(key)) {
@@ -574,6 +591,7 @@ struct FDEV_API FFDevJson {
 	 */
 	void freeze(bool on = true) {
 		if (!this->is_root()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::freeze"), *(*this).ToString()));
 		}
 		this->cursor->freeze(on);
@@ -590,8 +608,10 @@ struct FDEV_API FFDevJson {
 	 */
 	void remove_at(int index) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::remove_at"), *(*this).ToString()));
 		} else if (this->cursor->entry_type != FDevJsonEntryTypes::Array) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::remove_at"), *(*this).ToString()));
 		}
 		this->cursor->remove_at(index);
@@ -606,8 +626,10 @@ struct FDEV_API FFDevJson {
 	 */
 	void remove_of(const FString& key) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::remove_of"), *(*this).ToString()));
 		} else if (this->cursor->entry_type != FDevJsonEntryTypes::Object) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::remove_of"), *(*this).ToString()));
 		}
 		this->cursor->remove_of(key);
@@ -619,6 +641,7 @@ struct FDEV_API FFDevJson {
 	 */
 	void clear() {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::clear"), *(*this).ToString()));
 		}
 		this->cursor->clear();
@@ -652,6 +675,7 @@ struct FDEV_API FFDevJson {
 	 */
 	void from_json(FFDevJson json) {
 		if (this->cursor->read_only) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s"), TEXT("FFDevJson::from_json"), *(*this).ToString()));
 		}
 		this->cursor->copy_value(json.cursor);

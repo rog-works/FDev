@@ -31,6 +31,7 @@ class FDevCompareOperation {
 		} else if (op == FDevOpConst::Compare::GreaterEqual) {
 			return left >= right;
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s"), TEXT("FDevCompareOperation::general")));
 		}
 	}

@@ -71,6 +71,7 @@ class FDEV_API UFDevDIStack : public UFDevLocator {
 	 */
 	UFDevDIStack* stack(int new_depth, UObject* outer) {
 		if (this->depth + 1 != new_depth) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("UFDevDIStack::stack"), *(*this).ToString(), new_depth));
 		}
 		UFDevDIStack* instance = NewObject<UFDevDIStack>(outer);
@@ -182,6 +183,7 @@ class FDEV_API UFDevDIStack : public UFDevLocator {
 		} else if (!this->is_root()) {
 			return this->parent()->resolve(symbol);
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::OutOfBounds]: %s, %s"), TEXT("UFDevDIStack::resolve"), *symbol->GetName()));
 		}
 	}

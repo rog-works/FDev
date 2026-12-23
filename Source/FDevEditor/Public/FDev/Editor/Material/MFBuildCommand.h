@@ -63,6 +63,7 @@ class FDevMFBuildCommand {
 	 */
 	const FString& hash() {
 		if (this->role != FDevMFBuildCommand::Roles::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("FDevMFBuildCommand::hash()"), *(this->data).ToString(), this->role));
 		}
 		return this->data["hash"].as_string();
@@ -75,6 +76,7 @@ class FDevMFBuildCommand {
 	 */
 	const FString& desc() {
 		if (this->role != FDevMFBuildCommand::Roles::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("FDevMFBuildCommand::desc()"), *(this->data).ToString(), this->role));
 		}
 		return this->data["desc"].as_string();
@@ -86,6 +88,7 @@ class FDevMFBuildCommand {
 	 */
 	TArray<FDevMFBuildCommand> params() {
 		if (this->role != FDevMFBuildCommand::Roles::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("FDevMFBuildCommand::params()"), *(this->data).ToString(), this->role));
 		}
 		return [&]() -> TArray<FDevMFBuildCommand> {
@@ -103,6 +106,7 @@ class FDevMFBuildCommand {
 	 */
 	TArray<FDevMFBuildCommand> statements() {
 		if (this->role != FDevMFBuildCommand::Roles::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("FDevMFBuildCommand::statements()"), *(this->data).ToString(), this->role));
 		}
 		return [&]() -> TArray<FDevMFBuildCommand> {
@@ -120,6 +124,7 @@ class FDevMFBuildCommand {
 	 */
 	FFDevJson output() {
 		if (this->role != FDevMFBuildCommand::Roles::Function) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::NotAllowed]: %s, %s, %d"), TEXT("FDevMFBuildCommand::desc()"), *(this->data).ToString(), this->role));
 		}
 		return this->data["output"];
@@ -137,6 +142,7 @@ class FDevMFBuildCommand {
 		} else if (this->role == FDevMFBuildCommand::Roles::Exp) {
 			return this->data.key_at(0);
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::name()"), *(this->data).ToString(), this->role));
 		}
 	}
@@ -149,6 +155,7 @@ class FDevMFBuildCommand {
 	 */
 	bool as_bool() {
 		if (!this->data.is_bool()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::as_bool()"), *(this->data).ToString(), this->role));
 		}
 		return this->data.as_bool();
@@ -160,6 +167,7 @@ class FDevMFBuildCommand {
 	 */
 	const FString& as_string() {
 		if (!this->data.is_string()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::as_string()"), *(this->data).ToString(), this->role));
 		}
 		return this->data.as_string();
@@ -171,6 +179,7 @@ class FDevMFBuildCommand {
 	 */
 	float as_float() {
 		if (!this->data.is_float()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::as_float()"), *(this->data).ToString(), this->role));
 		}
 		return this->data.as_float();
@@ -182,6 +191,7 @@ class FDevMFBuildCommand {
 	 */
 	int as_int() {
 		if (!this->data.is_int()) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::as_int()"), *(this->data).ToString(), this->role));
 		}
 		return this->data.as_int();
@@ -195,6 +205,7 @@ class FDevMFBuildCommand {
 	 */
 	int arg_num() {
 		if (this->role != FDevMFBuildCommand::Roles::Exp) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::arg_num()"), *(this->data).ToString(), this->role));
 		}
 		return this->data.at(0).length();
@@ -206,6 +217,7 @@ class FDevMFBuildCommand {
 	 */
 	FDevMFBuildCommand arg_at(int index) {
 		if (this->role != FDevMFBuildCommand::Roles::Exp) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %d"), TEXT("FDevMFBuildCommand::arg_at"), *(this->data).ToString(), this->role));
 		}
 		return FDevMFBuildCommand(this->data.at(0).at(index));

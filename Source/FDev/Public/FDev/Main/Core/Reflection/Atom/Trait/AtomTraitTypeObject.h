@@ -120,6 +120,7 @@ class FDevAtomTraitTypeObject : public FDevAtomTrait {
 				return under;
 			}
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevAtomTraitTypeObject::under_of"), *(atom).ToString(), *name));
 	}
 	// endregion
@@ -140,6 +141,7 @@ class FDevAtomTraitTypeObject : public FDevAtomTrait {
 		}
 		UFunction* ufunc = this->p__ufuncs[method_name];
 		if (!ufunc) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::OutOfBounds]: %s, %s, %s"), TEXT("FDevAtomTraitTypeObject::method_of"), *(atom).ToString(), *method_name));
 		}
 		return FDevAtoms::from_type(ufunc);

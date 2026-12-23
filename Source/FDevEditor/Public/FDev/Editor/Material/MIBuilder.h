@@ -139,6 +139,7 @@ class FDevMIBuildCommandRunner {
 			} else if (com.is_string()) {
 				builder->a_texture(key, com.as_string());
 			} else {
+				FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 				throw CoreError(FString::Printf(TEXT("[Errors::Never]: %s, %s, %s"), TEXT("FDevMIBuildCommandRunner::run"), *key, *(com).ToString()));
 			}
 		}

@@ -75,6 +75,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (left->scalar() == EFDevScalars::String && right->scalar() == EFDevScalars::String) {
 			return FDevCompareOperation::general(this->to_string(left), op, this->to_string(right));
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %d, %s"), TEXT("FDevReflectionOperation::compare"), *(*left).ToString(), op, *(*right).ToString()));
 	}
 	public:
@@ -97,6 +98,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (left->scalar() == EFDevScalars::Boolean || left->scalar() == EFDevScalars::Integer) {
 			return this->p__calc_int(this->to_int(left), op, this->to_int(right));
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %d, %s"), TEXT("FDevReflectionOperation::calc_number"), *(*left).ToString(), op, *(*right).ToString()));
 		}
 	}
@@ -154,6 +156,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 	 */
 	FString calc_string(FDevIReflection* left, FDevOpConst::Airthmetic op, FDevIReflection* right) override {
 		if (right->scalar() != EFDevScalars::String || op != FDevOpConst::Airthmetic::Add) {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %d, %s"), TEXT("FDevReflectionOperation::calc_string"), *(*left).ToString(), op, *(*right).ToString()));
 		}
 		return this->to_string(left) + this->to_string(right);
@@ -190,6 +193,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 			// Jsonのみプロパティーの有無を元に真偽値を判定
 			return value->length() > 0;
 		}
+		FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 		throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s"), TEXT("FDevReflectionOperation::to_bool"), *(*value).ToString()));
 	}
 	public:
@@ -211,6 +215,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (scalar_value->scalar() == EFDevScalars::String) {
 			return FCString::Atoi(*scalar_value->get_string());
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s"), TEXT("FDevReflectionOperation::to_int"), *(*value).ToString()));
 		}
 	}
@@ -233,6 +238,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (scalar_value->scalar() == EFDevScalars::String) {
 			return FCString::Atof(*scalar_value->get_string());
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s"), TEXT("FDevReflectionOperation::to_float"), *(*value).ToString()));
 		}
 	}
@@ -255,6 +261,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (scalar_value->scalar() == EFDevScalars::String) {
 			return scalar_value->get_string();
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s"), TEXT("FDevReflectionOperation::to_string"), *(*value).ToString()));
 		}
 	}
@@ -364,6 +371,7 @@ class FDevReflectionOperation : public FDevIReflectionOperation<FDevIReflection>
 		} else if (receiver->scalar() == EFDevScalars::Text) {
 			static_cast<FDevReflectionScalar*>(receiver)->set_text(FText::FromString(this->to_string(value)));
 		} else {
+			FDebug::DumpStackTraceToLog(TEXT("StackTrace:"), ELogVerbosity::Error);
 			throw CoreError(FString::Printf(TEXT("[Errors::IncompatibleConvertion]: %s, %s, %s"), TEXT("FDevReflectionOperation::assign_for_scalar"), *(*receiver).ToString(), *(*value).ToString()));
 		}
 	}
