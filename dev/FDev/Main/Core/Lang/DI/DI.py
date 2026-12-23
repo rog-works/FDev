@@ -55,7 +55,7 @@ class DI(Locator):
 		Returns:
 			DI
 		Note:
-			@see App.Main.Core.Reflection.ClassDSN.ClassDSN
+			@see FDev.Main.Core.Reflection.ClassDSN.ClassDSN
 		Examples:
 			```python
 			[

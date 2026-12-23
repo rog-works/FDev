@@ -11,7 +11,7 @@ class CoreError(Exception):
 	Note:
 		```
 		* Python上の例外基底クラス。トランスパイルによって置き換え
-		@see App.Main.Core.CoreError.CoreError
+		@see FDev.Main.Core.CoreError.CoreError
 		@see data/template/statement/throw.j2
 		```
 	"""

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"dd14b07fb0c3fbd508ab8d73dc045a46","path":"FDev.Main.Core.Lang.DI.DI"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"f4afacd9d65a3d6d4434d0c7cbcb55c4","path":"FDev.Main.Core.Lang.DI.DI"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Templates/Casts.h"
 #include "UObject/Object.h"
@@ -50,7 +50,7 @@ class FDEV_API UFDevDI : public UFDevLocator {
 	 * @param symbols シンボルマップ @immutable
 	 * @param outer 管理オブジェクト
 	 * @return DI
-	 * @note @see App.Main.Core.Reflection.ClassDSN.ClassDSN
+	 * @note @see FDev.Main.Core.Reflection.ClassDSN.ClassDSN
 	 * @example
 	 * ```python
 	 * [
