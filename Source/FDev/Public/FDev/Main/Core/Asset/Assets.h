@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"6618879a45e5a0f64e276de6293947e5","path":"FDev.Main.Core.Asset.Assets"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"6618879a45e5a0f64e276de6293947e5","path":"FDev.Main.Core.Asset.Assets"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/Object.h"
 #include "UObject/ObjectMacros.h"

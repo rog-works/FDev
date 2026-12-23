@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"0ccb78ea703b1687296a5893fda6034c","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"0ccb78ea703b1687296a5893fda6034c","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropBase"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Core/Reflection/Atom/Atom.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"

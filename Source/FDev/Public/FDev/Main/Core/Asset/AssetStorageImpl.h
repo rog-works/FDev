@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"ee05ab4e0ca0f2330ff54d11a9d9c0a6","path":"FDev.Main.Core.Asset.AssetStorageImpl"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"ee05ab4e0ca0f2330ff54d11a9d9c0a6","path":"FDev.Main.Core.Asset.AssetStorageImpl"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Paths.h"
 #include "UObject/Object.h"

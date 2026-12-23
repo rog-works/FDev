@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"3026bd65eea9296c271e870ee29d344c","path":"FDev.Main.Core.Lang.Json.JsonParser"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"3026bd65eea9296c271e870ee29d344c","path":"FDev.Main.Core.Lang.Json.JsonParser"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Core/Lang/String.h"
 // #include "enum.h"

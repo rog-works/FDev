@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"46679f14b98212301c7ff851a408f534","path":"FDev.Main.Core.Reflection.Atom.AtomConst"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"46679f14b98212301c7ff851a408f534","path":"FDev.Main.Core.Reflection.Atom.AtomConst"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 // #include "enum.h"
 /**

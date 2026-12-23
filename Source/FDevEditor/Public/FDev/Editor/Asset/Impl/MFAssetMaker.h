@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"7cace02ab93f57b8d0ae794bad6c4024","path":"FDev.Editor.Asset.Impl.MFAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"7cace02ab93f57b8d0ae794bad6c4024","path":"FDev.Editor.Asset.Impl.MFAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "AssetToolsModule.h"
 #include "UObject/Object.h"

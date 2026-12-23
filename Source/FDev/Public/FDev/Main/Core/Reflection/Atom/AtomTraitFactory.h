@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"5db8440459151a13a4c3148a252c8e01","path":"FDev.Main.Core.Reflection.Atom.AtomTraitFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"5db8440459151a13a4c3148a252c8e01","path":"FDev.Main.Core.Reflection.Atom.AtomTraitFactory"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/ObjectMacros.h"
 #include "FDev/Main/Core/Reflection/Atom/AtomConst.h"

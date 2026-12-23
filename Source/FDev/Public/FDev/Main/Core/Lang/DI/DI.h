@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"f4afacd9d65a3d6d4434d0c7cbcb55c4","path":"FDev.Main.Core.Lang.DI.DI"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"f4afacd9d65a3d6d4434d0c7cbcb55c4","path":"FDev.Main.Core.Lang.DI.DI"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Templates/Casts.h"
 #include "UObject/Object.h"

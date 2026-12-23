@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"21904ce08aadffeb8a9b5affdb85e17d","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"21904ce08aadffeb8a9b5affdb85e17d","path":"FDev.Main.Core.Asset.AssetPaths"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Paths.h"
 #include "FDev/Main/Const/PackageConst.h"

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"151b7e7ef44ffb5c892897b396fbb88a","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"151b7e7ef44ffb5c892897b396fbb88a","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "UObject/NameTypes.h"

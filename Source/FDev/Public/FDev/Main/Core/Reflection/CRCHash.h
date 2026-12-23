@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"acae4366f4ea57cdb010168dabc0aa5e","path":"FDev.Main.Core.Reflection.CRCHash"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"acae4366f4ea57cdb010168dabc0aa5e","path":"FDev.Main.Core.Reflection.CRCHash"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/Crc.h"
 #include "Serialization/BufferArchive.h"

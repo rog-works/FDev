@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"8ac6ab84c0b3c8d32d4ec0e771b430ea","path":"FDev.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"8ac6ab84c0b3c8d32d4ec0e771b430ea","path":"FDev.Main.Core.Reflection.Reflection.Impl.ReflectionTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/Object.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"

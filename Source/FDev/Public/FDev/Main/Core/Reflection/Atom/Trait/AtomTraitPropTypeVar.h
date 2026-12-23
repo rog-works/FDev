@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"a35317958058f7ae0ba6ab13618d4033","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"a35317958058f7ae0ba6ab13618d4033","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitPropTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/Json/Json.h"

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"a6375a9864f1e8aa0fca67dec0f01614","path":"FDev.Editor.Material.MFBuildCommand"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"a6375a9864f1e8aa0fca67dec0f01614","path":"FDev.Editor.Material.MFBuildCommand"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Math/MathFwd.h"
 #include "Materials/MaterialExpressionTextureSample.h"

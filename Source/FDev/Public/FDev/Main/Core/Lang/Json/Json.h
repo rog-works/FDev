@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"c2ca616f4884c1c7d862e39860fe525a","path":"FDev.Main.Core.Lang.Json.Json"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"c2ca616f4884c1c7d862e39860fe525a","path":"FDev.Main.Core.Lang.Json.Json"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/StringBuilder.h"
 #include "UObject/Object.h"

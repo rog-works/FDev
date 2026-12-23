@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"6ff9952225682e0cb54b6d6042384f0e","path":"FDev.Editor.Asset.Impl.MIAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"6ff9952225682e0cb54b6d6042384f0e","path":"FDev.Editor.Asset.Impl.MIAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "AssetToolsModule.h"
 #include "Templates/SharedPointer.h"

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"1dd2320c51933cb1788e77e8a633fc9b","path":"FDev.Main.Core.CoreError"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"1dd2320c51933cb1788e77e8a633fc9b","path":"FDev.Main.Core.CoreError"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 // #include "typing.h"
 // #include "tranp/app/compatible/python/embed.h"

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"00ed3b5bdc215530219e7b6228598c59","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"00ed3b5bdc215530219e7b6228598c59","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "Templates/Casts.h"

@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"dd2cc8c60f0f3e7bf193c5b659d84ea4","path":"FDev.Editor.Asset.Impl.ParametersAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"dd2cc8c60f0f3e7bf193c5b659d84ea4","path":"FDev.Editor.Asset.Impl.ParametersAssetMaker"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "AssetToolsModule.h"
 #include "Misc/Guid.h"

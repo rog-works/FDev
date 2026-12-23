@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"35c3e0dcef0ca8bea8ce6ac550e0c89a","path":"FDev.Main.Core.Lang.IO.Files"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"35c3e0dcef0ca8bea8ce6ac550e0c89a","path":"FDev.Main.Core.Lang.IO.Files"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Containers/StringConv.h"
 #include "Misc/FileHelper.h"

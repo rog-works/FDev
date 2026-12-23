@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"cb8da12a05d227e306d0944c08403c92","path":"FDev.Main.Core.Reflection.Atom.IAtomTrait"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"cb8da12a05d227e306d0944c08403c92","path":"FDev.Main.Core.Reflection.Atom.IAtomTrait"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/Object.h"
 #include "FDev/Main/Const/TypeConst.h"

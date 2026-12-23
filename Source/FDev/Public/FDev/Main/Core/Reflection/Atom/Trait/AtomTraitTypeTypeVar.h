@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"dad32e91483c20945cf36ce5bca22cf8","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"dad32e91483c20945cf36ce5bca22cf8","path":"FDev.Main.Core.Reflection.Atom.Trait.AtomTraitTypeTypeVar"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/NameTypes.h"
 #include "Templates/Casts.h"
