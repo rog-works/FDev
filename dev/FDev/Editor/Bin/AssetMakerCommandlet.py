@@ -3,11 +3,13 @@ from typing import override
 
 from tranp.app.compatible.cpp.cvar import CP
 from tranp.app.compatible.python.embed import Embed
-from UE5.CoreUObject.UObject.ObjectMacros import UCLASS
+from tranp.app.lang.annotation import duck_typed
+from UE5.CoreUObject.UObject.ObjectMacros import UCLASS, UFUNCTION
 from UE5.Engine.Commandlets.Commandlet import Commandlet
 
 from compatible.lang.error import CoreError
 from FDev.Editor.Asset.AssetMakerFactory import AssetMakerFactory
+from FDev.Main.Core.Lang.DI.Locator import InjectionProtocol, Locator
 from FDev.Main.Core.Logs import Logs
 
 
@@ -28,6 +30,27 @@ class ArgKeys(Enum):
 class AssetMakerCommandlet(Commandlet):
 	"""コマンドランナー(アセット生成)"""
 
+	__locator: CP[Locator] | None
+
+	def __init__(self) -> None:
+		"""インスタンスを生成"""
+		super().__init__()
+		self.__locator = None
+
+	@duck_typed(InjectionProtocol.injection)
+	@UFUNCTION()
+	def injection(self, locator: CP[Locator]) -> None:
+		"""依存を注入 @test"""
+		self.__locator = locator
+
+	@property
+	def locator(self) -> CP[Locator]:
+		"""Returns: ロケーター"""
+		if self.__locator is None:
+			self.__locator = AssetMakerFactory.new_locator(self.GetOuter())
+
+		return self.__locator
+
 	def parse_args(self, argv: str) -> tuple[bool, list[tuple[str, str]]]:
 		"""コマンドライン引数をパース
 
@@ -38,7 +61,7 @@ class AssetMakerCommandlet(Commandlet):
 		Note:
 			```
 			### 書式
-			* 全文: '{実行ファイルパス}\\UnrealEditor-Cmd.exe {プロジェクトパス}.uproject -run=AssetMakerCommandlet -Maker="{メーカータグ}: {ソースパス or all}, ..."'
+			* 全文: '{実行ファイルパス}\\UnrealEditor-Cmd.exe {プロジェクトパス}.uproject -run=FDevAssetMakerCommandlet -Maker="{メーカータグ}: {ソースパス or all}, ..."'
 			* サンプル(Maker): -Maker="mfs: all, mis: all, force"
 			```
 		"""
@@ -93,7 +116,7 @@ class AssetMakerCommandlet(Commandlet):
 			target: 処理対象(アセット名 or all)
 			force: True = 強制実行
 		"""
-		maker = AssetMakerFactory.create(tag, CP(self))
+		maker = AssetMakerFactory.create(tag, self.locator)
 		if target == 'all':
 			maker.on.create_all(force)
 		else:

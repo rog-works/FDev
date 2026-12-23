@@ -1,14 +1,16 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"cff1329adc01ba9714c9dc4b51c2eae4","path":"FDev.Editor.Bin.AssetMakerCommandlet"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"491be9eb101859eac056a864559a559c","path":"FDev.Editor.Bin.AssetMakerCommandlet"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "UObject/ObjectMacros.h"
 #include "Commandlets/Commandlet.h"
 #include "FDev/Editor/Asset/AssetMakerFactory.h"
+#include "FDev/Main/Core/Lang/DI/Locator.h"
 #include "FDev/Main/Core/Core.h"
 #include "AssetMakerCommandlet.generated.h"
 // #include "enum.h"
 // #include "typing.h"
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
+// #include "tranp/app/lang/annotation.h"
 // #include "compatible/lang/error.h"
 // enum FDevArgKeys
 /**
@@ -17,6 +19,31 @@
 UCLASS()
 class FDEVEDITOR_API UFDevAssetMakerCommandlet : public UCommandlet {
 	GENERATED_BODY()
+	private: UFDevLocator* p__locator;
+	public:
+	/**
+	 * インスタンスを生成
+	 */
+	UFDevAssetMakerCommandlet() : UCommandlet(), p__locator(nullptr) {}
+	public:
+	/**
+	 * 依存を注入 @test
+	 */
+	UFUNCTION()
+	void injection(UFDevLocator* locator) {
+		this->p__locator = locator;
+	}
+	public:
+	/**
+	 *
+	 * @return ロケーター
+	 */
+	UFDevLocator* locator() {
+		if (this->p__locator == nullptr) {
+			this->p__locator = UFDevAssetMakerFactory::new_locator(this->GetOuter());
+		}
+		return this->p__locator;
+	}
 	public:
 	/**
 	 * コマンドライン引数をパース
@@ -25,7 +52,7 @@ class FDEVEDITOR_API UFDevAssetMakerCommandlet : public UCommandlet {
 	 * @note
 	 * ```
 	 * ### 書式
-	 * * 全文: '{実行ファイルパス}\\UnrealEditor-Cmd.exe {プロジェクトパス}.uproject -run=AssetMakerCommandlet -Maker="{メーカータグ}: {ソースパス or all}, ..."'
+	 * * 全文: '{実行ファイルパス}\\UnrealEditor-Cmd.exe {プロジェクトパス}.uproject -run=FDevAssetMakerCommandlet -Maker="{メーカータグ}: {ソースパス or all}, ..."'
 	 * * サンプル(Maker): -Maker="mfs: all, mis: all, force"
 	 * ```
 	 */
@@ -82,7 +109,7 @@ class FDEVEDITOR_API UFDevAssetMakerCommandlet : public UCommandlet {
 	 * @param force True = 強制実行
 	 */
 	void make_asset(const FString& tag, const FString& target, bool force) {
-		UFDevAssetMaker* maker = UFDevAssetMakerFactory::create(tag, (this));
+		UFDevAssetMaker* maker = UFDevAssetMakerFactory::create(tag, this->locator());
 		if (target == "all") {
 			maker->create_all(force);
 		} else {
