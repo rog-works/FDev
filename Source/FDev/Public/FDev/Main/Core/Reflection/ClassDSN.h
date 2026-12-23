@@ -1,8 +1,9 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"3abb7a7c78e3818569b1941f7c4c498a","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"9ffac9522a924d83b6fa77855ea8f8ac","path":"FDev.Main.Core.Reflection.ClassDSN"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "Templates/Casts.h"
 #include "UObject/Object.h"
+#include "FDev/Main/Const/FDevConst.h"
 #include "FDev/Main/Const/PackageConst.h"
 #include "FDev/Main/Const/ProjectConst.h"
 #include "FDev/Main/Core/Lang/Convertion.h"
@@ -148,6 +149,10 @@ class FDevClassDSN {
 			return {FDevDSN::joined(FDevPackageConst::Script, FApp::GetProjectName(), "/"), type_name, method_name};
 		} else if (asset_path.StartsWith(FDevProjectConst::AppRoot)) {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::joined(FApp::GetProjectName(), FDevDSN::pick(asset_path, 1), ""), "/"), type_name, method_name};
+		} else if (asset_path.StartsWith(FDevFDevConst::FDevMain)) {
+			return {FDevDSN::joined(FDevPackageConst::Script, FDevFDevConst::FDevMain, "/"), type_name, method_name};
+		} else if (asset_path.StartsWith(FDevFDevConst::FDevRoot)) {
+			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::joined(FDevFDevConst::FDevRoot, FDevDSN::pick(asset_path, 1), ""), "/"), type_name, method_name};
 		} else {
 			return {FDevDSN::joined(FDevPackageConst::Script, FDevDSN::pick(asset_path, 1), "/"), type_name, method_name};
 		}
@@ -198,7 +203,13 @@ class FDevClassDSN {
 	 * @return クラスのアセットパス
 	 */
 	static FString build_ue_class_path(const FString& asset_path, const FString& type_name, const FString& method_name) {
-		if (asset_path.StartsWith(FDevPackageConst::Script)) {
+		if (asset_path.StartsWith(FDevFDevConst::FDevScript)) {
+			if (method_name.Len() > 0) {
+				return FString::Printf(TEXT("Class '%s.%s%s:%s'"), *asset_path, *FDevFDevConst::FDevRoot, *type_name, *method_name);
+			} else {
+				return FString::Printf(TEXT("Class '%s.%s%s'"), *asset_path, *FDevFDevConst::FDevRoot, *type_name);
+			}
+		} else if (asset_path.StartsWith(FDevPackageConst::Script)) {
 			if (method_name.Len() > 0) {
 				return FString::Printf(TEXT("Class '%s.%s:%s'"), *asset_path, *type_name, *method_name);
 			} else {

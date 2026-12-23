@@ -1,11 +1,13 @@
-// @tranp.meta: {"version":"0.9.25","module":{"hash":"e37a3a4f1e2997a9a026b4b642fa992f","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.25","module":{"hash":"151b7e7ef44ffb5c892897b396fbb88a","path":"FDev.Main.Core.Reflection.TypeInspector"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Misc/App.h"
 #include "UObject/NameTypes.h"
 #include "Templates/Casts.h"
 #include "UObject/Object.h"
 #include "UObject/UnrealType.h"
+#include "FDev/Main/Const/FDevConst.h"
 #include "FDev/Main/Const/PackageConst.h"
+#include "FDev/Main/Const/ProjectConst.h"
 #include "FDev/Main/Const/TypeConst.h"
 #include "FDev/Main/Core/Lang/DSN/DSN.h"
 #include "FDev/Main/Core/Core.h"
@@ -132,7 +134,7 @@ class FDevTypeInspector {
 	static TArray<UPackage*> boundary_packages() {
 		TArray<FString> boundaries = {
 			{FDevDSN::joined(FDevPackageConst::Script, FApp::GetProjectName(), "/")},
-			{FDevDSN::joined(FDevPackageConst::Script, "FDev", "/")},
+			{FDevDSN::joined(FDevPackageConst::Script, FDevFDevConst::FDevRoot, "/")},
 		};
 		return [&]() -> TArray<UPackage*> {
 			TArray<UPackage*> l_ret;
