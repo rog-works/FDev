@@ -11,31 +11,6 @@ from compatible.lang.error import Errors
 EqualThreshold = 0.001
 
 
-class Domains(Enum):
-	"""マテリアルドメイン Note: @see UE5.Engine.Materials.Material.MaterialDomain"""
-	Surface = 0
-	UI = 1
-
-
-class Blends(Enum):
-	"""ブレンドモード Note: @see UE5.Engine.Materials.Material.BlendMode"""
-	Opaque = 0
-	Masked = 1
-	Translucent = 2
-	Additive = 3
-
-
-class Shadings(Enum):
-	"""シェーディングモデル Note: @see UE5.Engine.Materials.Material.MaterialShadingModel"""
-	Light = 0
-	NoLight = 1
-
-
-class Options(Enum):
-	"""オプション"""
-	TwoSided = 0
-
-
 class SamplerTypes(Enum):
 	"""テクスチャーサンプル種別 Note: @see UE5.Engine.Materials.MaterialExpressionTextureSample"""
 	Color = 'Color'

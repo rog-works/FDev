@@ -105,6 +105,11 @@ class MasterLoader(metaclass=ABCMeta):
 		return cls._open(output_dir, AssetDomains.MasterApp.value, src)
 
 	@classmethod
+	def _open_test(cls, output_dir: str, src: str) -> TextIOWrapper:
+		"""出力データのファイルを開く(テスト用) @see _open"""
+		return cls._open(output_dir, AssetDomains.MasterTest.value, src)
+
+	@classmethod
 	def _open(cls, output_dir: str, domain: str, src: str) -> TextIOWrapper:
 		"""出力データのファイルを開く
 

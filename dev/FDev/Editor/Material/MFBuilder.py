@@ -65,10 +65,10 @@ from UE5.Engine.Materials.MaterialFunction import MaterialFunction
 from UE5.Engine.Materials.MaterialParameterCollection import MaterialParameterCollection
 
 from compatible.const.const_asset import AssetDomains, AssetNames
+from compatible.const.const_material import BlendModes, MaterialDomains, MaterialOptions, ShadingModels
 from compatible.lang.error import Errors
 from FDev.Main.Core.Asset.AssetPaths import AssetPaths
 from FDev.Main.Core.Asset.Assets import Assets
-from script.mfs.core.me_types import Blends, Domains, Options, Shadings
 
 
 class MFAlign:
@@ -304,8 +304,8 @@ class MFBuilder:
 			name: 種別名
 		"""
 		domains = Embed.static(MFBuilder.schema_domain).decl(lambda: {
-			Domains.Surface.name: MaterialDomain.MD_Surface,
-			Domains.UI.name: MaterialDomain.MD_UI,
+			MaterialDomains.Surface.name: MaterialDomain.MD_Surface,
+			MaterialDomains.UI.name: MaterialDomain.MD_UI,
 		})
 		self.__owner.down(Material).on.MaterialDomain_ = domains[name]
 
@@ -316,10 +316,10 @@ class MFBuilder:
 			name: 種別名
 		"""
 		blends = Embed.static(MFBuilder.schema_blend).decl(lambda: {
-			Blends.Opaque.name: BlendMode.BLEND_Opaque,
-			Blends.Masked.name: BlendMode.BLEND_Masked,
-			Blends.Translucent.name: BlendMode.BLEND_Translucent,
-			Blends.Additive.name: BlendMode.BLEND_Additive,
+			BlendModes.Opaque.name: BlendMode.BLEND_Opaque,
+			BlendModes.Masked.name: BlendMode.BLEND_Masked,
+			BlendModes.Translucent.name: BlendMode.BLEND_Translucent,
+			BlendModes.Additive.name: BlendMode.BLEND_Additive,
 		})
 		self.__owner.down(Material).on.BlendMode_ = blends[name]
 
@@ -330,8 +330,8 @@ class MFBuilder:
 			name: 種別名
 		"""
 		shadings = Embed.static(MFBuilder.schema_shading).decl(lambda: {
-			Shadings.Light.name: MaterialShadingModel.MSM_DefaultLit,
-			Shadings.NoLight.name: MaterialShadingModel.MSM_Unlit,
+			ShadingModels.Light.name: MaterialShadingModel.MSM_DefaultLit,
+			ShadingModels.NoLight.name: MaterialShadingModel.MSM_Unlit,
 		})
 		self.__owner.down(Material).on.SetShadingModel(shadings[name])
 
@@ -341,7 +341,7 @@ class MFBuilder:
 		Args:
 			name: 種別名
 		"""
-		if name == Options.TwoSided.name:
+		if name == MaterialOptions.TwoSided.name:
 			self.__owner.down(Material).on.TwoSided = True
 		else:
 			raise Errors.Never(name)

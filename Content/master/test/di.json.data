@@ -1,0 +1,1 @@
+{"tag":"test","symbols":[["FDev.Main.Core.Asset.Assets#Assets","compatible.test.mock.assets#MockAssets"],["FDev.Main.Core.Asset.AssetStorage#IAssetStorage","FDev.Main.Core.Asset.AssetStorageImpl#AssetStorageImpl"],["FDev.Main.Core.Asset.AssetStorage#IMasterStorage","FDev.Main.Core.Asset.AssetStorageImpl#MasterStorageImpl"]],"stack":[[0,1,2],[],[],[]]}

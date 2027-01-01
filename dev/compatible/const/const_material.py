@@ -67,3 +67,28 @@ class Layers(Enum):
 	Main = '00'
 	Bg = 'b1'
 	Tag = 'ZZ'
+
+
+class ShadingModels(Enum):
+	"""シェーディングモデル Note: @see UE5.Engine.Materials.Material.MaterialShadingModel"""
+	Light = 0
+	NoLight = 1
+
+
+class BlendModes(Enum):
+	"""ブレンドモード Note: @see UE5.Engine.Materials.Material.BlendMode"""
+	Opaque = 0
+	Masked = 1
+	Translucent = 2
+	Additive = 3
+
+
+class MaterialDomains(Enum):
+	"""マテリアルドメイン Note: @see UE5.Engine.Materials.Material.MaterialDomain"""
+	Surface = 0
+	UI = 1
+
+
+class MaterialOptions(Enum):
+	"""マテリアルオプション"""
+	TwoSided = 0
