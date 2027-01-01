@@ -50,6 +50,9 @@ class DILoader(MasterLoader):
 				if master.tag == 'app':
 					with cls._open_app(output_dir, cls.domain()) as f:
 						cls._write_json(master.data, f)
+				else:
+					with cls._open_test(output_dir, cls.domain()) as f:
+						cls._write_json(master.data, f)
 
 
 class DIMaster:

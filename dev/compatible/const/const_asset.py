@@ -16,6 +16,9 @@ class AssetDomains(Enum):
 	Master = 'master'
 	MasterApp = 'master/app'
 	Const = MasterApp + '/const'
+	# テスト
+	MasterTest = 'master/test'
+	TestDI = MasterTest + '/di'
 
 
 class AssetNames(Enum):
