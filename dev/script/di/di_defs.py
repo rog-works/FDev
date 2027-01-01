@@ -3,6 +3,7 @@ from typing import Any, TypeAlias
 
 from UE5.CoreUObject.UObject.Object import UObject
 
+from compatible.test.mock.assets import MockAssets
 from FDev.Main.Core.Asset.Assets import Assets
 from FDev.Main.Core.Asset.AssetStorage import IAssetStorage, IMasterStorage
 from FDev.Main.Core.Asset.AssetStorageImpl import AssetStorageImpl, MasterStorageImpl
@@ -57,6 +58,11 @@ def export() -> list[dict[str, Any]]:
 		**definitions[2],
 		**definitions[3],
 	}
+	symbols_test: SymbolMap = {
+		**symbols_app,
+		# Game/Asset
+		Assets: MockAssets,
+	}
 	symbols = list(symbols_app.keys())
 	stack_in_symbol_indexs = [
 		[symbols.index(symbol) for symbol in definitions[0].keys()],
@@ -68,6 +74,11 @@ def export() -> list[dict[str, Any]]:
 		{
 			'tag': 'app',
 			'symbols': [to_dsns(symbol, injector) for symbol, injector in symbols_app.items()],
+			'stack': stack_in_symbol_indexs,
+		},
+		{
+			'tag': 'test',
+			'symbols': [to_dsns(symbol, injector) for symbol, injector in symbols_test.items()],
 			'stack': stack_in_symbol_indexs,
 		},
 	]
