@@ -1,4 +1,4 @@
-// @tranp.meta: {"version":"0.9.26","module":{"hash":"602861b5df64e00f36b48f198582d43e","path":"FDev.Editor.Material.MFBuilder"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
+// @tranp.meta: {"version":"0.9.26","module":{"hash":"eae5c87941c21304b307b42d4e48a628","path":"FDev.Editor.Material.MFBuilder"},"transpiler":{"version":"0.9.12","module":"tranp.app.implements.cpp.transpiler.py2cpp.Py2Cpp"}}
 #pragma once
 #include "Math/Color.h"
 #include "Math/MathFwd.h"
@@ -68,8 +68,8 @@
 // #include "tranp/app/compatible/cpp/cvar.h"
 // #include "tranp/app/compatible/python/embed.h"
 // #include "compatible/const/const_asset.h"
+// #include "compatible/const/const_material.h"
 // #include "compatible/lang/error.h"
-// #include "script/mfs/core/me_types.h"
 /**
  * 整形データ
  */
